@@ -24,7 +24,7 @@
     </section>
     <div class="workspace">
       <section class="play-panel" aria-labelledby="game-title">
-        <div class="panel-top"><div><p class="overline">01 / GAME MODE</p><h2 id="game-title">Choose your match</h2></div><button id="new-match" class="secondary-button" type="button" title="Start a new match (N)">↻ New match</button></div>
+        <div class="panel-top"><div><p class="overline">GAME MODE</p><h2 id="game-title">Choose your match</h2></div><button id="new-match" class="secondary-button" type="button" title="Start a new match (N)">↻ New match</button></div>
         <div class="modes" role="group" aria-label="Match mode">
           <button data-mode="endless" type="button" aria-pressed="true">Endless</button><button data-mode="best3" type="button" aria-pressed="false">Best of 3</button><button data-mode="best5" type="button" aria-pressed="false">Best of 5</button>
         </div>
@@ -43,7 +43,7 @@
         </div>
       </section>
       <aside class="stats-panel" aria-labelledby="stats-title">
-        <div class="panel-top"><div><p class="overline">02 / YOUR RECORD</p><h2 id="stats-title">Lifetime stats</h2></div><button type="button" id="reset-stats" class="text-button">Reset</button></div>
+        <div class="panel-top"><div><p class="overline">YOUR RECORD</p><h2 id="stats-title">Lifetime stats</h2></div><button type="button" id="reset-stats" class="text-button">Reset</button></div>
         <div class="score-grid"><div><span>Wins</span><strong id="wins" class="win-color">0</strong></div><div><span>Losses</span><strong id="losses" class="loss-color">0</strong></div><div><span>Ties</span><strong id="ties">0</strong></div></div>
         <div class="rate"><div><span>Win rate</span><strong id="win-rate">0%</strong></div><progress id="win-meter" max="100" value="0" aria-label="Win rate"></progress><p>Wins divided by all rounds played.</p></div>
         <div class="stat-rows"><div><span>Total rounds</span><strong id="total-rounds">0</strong></div><div><span>Current win streak</span><strong id="streak">0</strong></div><div><span>Best win streak</span><strong id="best-streak">0</strong></div></div>
@@ -53,7 +53,7 @@
         <p class="local-note">Stats and preferences are saved on this browser. Ties don’t break a win streak.</p>
       </aside>
     </div>
-    <section class="rules" aria-labelledby="rules-title"><div><p class="overline">03 / HOW TO PLAY</p><h2 id="rules-title">Three moves. Simple rules.</h2></div><div class="rule-list"><div><span>Rock</span><span>beats</span><strong>Scissors</strong></div><div><span>Paper</span><span>beats</span><strong>Rock</strong></div><div><span>Scissors</span><span>beats</span><strong>Paper</strong></div></div><p>Same move? It’s a tie. Computer moves are chosen randomly, independently of yours.</p></section>
+    <section class="rules" aria-labelledby="rules-title"><div><p class="overline">HOW TO PLAY</p><h2 id="rules-title">Three moves. Simple rules.</h2></div><div class="rule-list"><div><span>Rock</span><span>beats</span><strong>Scissors</strong></div><div><span>Paper</span><span>beats</span><strong>Rock</strong></div><div><span>Scissors</span><span>beats</span><strong>Paper</strong></div></div><p>Same move? It’s a tie. Computer moves are chosen randomly, independently of yours.</p></section>
   </main>
   <footer><span>Built by <a href="https://about-me-two-henna.vercel.app/" target="_blank" rel="noopener noreferrer">Prathmesh Masurkar ↗</a></span><span>HTML · CSS · JavaScript</span></footer>
   <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset your record?</h2><p>This clears the scores, streaks and recent rounds saved on this browser.</p><form method="dialog" class="dialog-actions"><button class="secondary-button" value="cancel" autofocus>Cancel</button><button id="reset-confirm" class="danger-button" type="button">Reset stats</button></form></dialog>
