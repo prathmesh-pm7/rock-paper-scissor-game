@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { MOVES, outcome, computerMove, initialState, round, winner, newMatch, restoreState, winRate, totalRounds } from '../rock-paper-scissor/script/engine.mjs';
+const expected = { rock: {rock:'tie',paper:'loss',scissors:'win'}, paper:{rock:'win',paper:'tie',scissors:'loss'}, scissors:{rock:'loss',paper:'win',scissors:'tie'} };
+for(const player of MOVES) for(const computer of MOVES) test(player+' vs '+computer,()=>assert.equal(outcome(player,computer),expected[player][computer]));
+test('computer move boundaries',()=>{assert.equal(computerMove(()=>0),'rock');assert.equal(computerMove(()=>1/3),'paper');assert.equal(computerMove(()=>2/3),'scissors');assert.equal(computerMove(()=>.999),'scissors')});
+test('best of 3: ties do not end match',()=>{let s=initialState('best3');s=round(s,'rock','rock');s=round(s,'rock','scissors');assert.equal(winner(s),null);s=round(s,'paper','rock');assert.equal(winner(s),'player');assert.equal(s.match.ties,1);assert.equal(round(s,'rock','paper'),s)});
+test('best of 5: computer wins at three',()=>{let s=initialState('best5');for(let j=0;j<3;j++) s=round(s,'rock','paper');assert.equal(winner(s),'computer');assert.equal(s.stats.losses,3)});
+test('endless mode never finishes',()=>{let s=initialState();for(let j=0;j<20;j++)s=round(s,'rock','scissors');assert.equal(winner(s),null);assert.equal(s.stats.wins,20);assert.equal(s.history.length,12)});
+test('new match preserves lifetime record and history',()=>{const s=round(initialState(),'paper','rock');const n=newMatch(s,'best5');assert.equal(n.mode,'best5');assert.equal(n.stats.wins,1);assert.equal(n.history.length,1);assert.equal(n.match.wins,0);assert.equal(n.match.last,null)});
+test('win streak, ties, and rate',()=>{let s=initialState();s=round(s,'paper','rock');s=round(s,'rock','rock');s=round(s,'paper','rock');assert.equal(s.stats.streak,2);s=round(s,'rock','paper');assert.equal(s.stats.streak,0);assert.equal(s.stats.bestStreak,2);assert.equal(winRate(s.stats),50);assert.equal(totalRounds(s.stats),4)});
+test('restore saved match',()=>{let s=round(initialState('best3'),'rock','scissors');assert.deepEqual(restoreState(JSON.parse(JSON.stringify(s))),s)});
+test('legacy scores preserved',()=>{const s=restoreState(null,{wins:4,losses:2,ties:1});assert.equal(s.stats.wins,4);assert.equal(s.stats.losses,2);assert.equal(s.stats.ties,1)});
+test('malformed storage safe',()=>{const s=restoreState({version:2,mode:'broken',stats:{wins:-2,losses:'x'},history:[null,{result:'bad'}]});assert.equal(s.mode,'endless');assert.equal(s.stats.wins,0);assert.equal(s.history.length,0)});
+test('invalid moves rejected',()=>assert.throws(()=>outcome('lizard','rock')));
