@@ -1,35 +1,39 @@
 # Rock Paper Scissors
 
-A fast, responsive browser game built with HTML, CSS and JavaScript. Challenge the computer in Endless, Best of 3 or Best of 5 mode.
+[Play against the computer](https://rock-paper-scissor-game-self-delta.vercel.app/) · [Read the game engine](rock-paper-scissor/script/engine.mjs) · [Explore the tests](tests/engine.test.mjs)
 
-## View
-https://rock-paper-scissor-game-self-delta.vercel.app/
+Try a best-of-five match using only the keyboard. A tie keeps your winning streak alive, but it still counts toward the total rounds used to calculate your win rate.
 
-## Features
-- Three match modes, randomized computer moves and clear round results
-- Lifetime wins, losses, ties, win rate and streaks
-- Recent-round history and local browser persistence
-- Keyboard controls: R/P/S or 1/2/3, and N for a new match
-- Light and dark themes; responsive layout and reduced-motion support
-- Tested game engine, without any third-party dependencies
+[![Match controls and score display](https://raw.githubusercontent.com/prathmesh-pm7/About-me/main/about-me/images/rock-paper-scissors-preview.jpg)](https://rock-paper-scissor-game-self-delta.vercel.app/)
+
+## How to play
+
+| Mode | Finish line |
+| --- | --- |
+| Best of 3 | First to two wins |
+| Best of 5 | First to three wins |
+| Endless | Play until you start a new match |
+
+Select a move on screen or use **R / 1** for rock, **P / 2** for paper and **S / 3** for scissors. Press **N** for a new match.
+
+A new match clears the match score and keeps your lifetime record and last 12 rounds. The game saves progress in your browser when local storage is available. You can switch between light and dark themes.
 
 ## Run locally
-From the repository root, serve the game folder:
 
-```bash
-python -m http.server 8000 --directory rock-paper-scissor
+From the repository root, serve the JavaScript modules over HTTP with Python 3.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory rock-paper-scissor
 ```
 
-Open http://localhost:8000/ in your browser. A local server is needed for the JavaScript module imports.
+Open [localhost:8000](http://localhost:8000/). No package installation is needed.
 
-## Tests
-With Node.js installed:
+## Test the scoring rules
 
-```bash
+The [browser script](rock-paper-scissor/script/rock-paper.js) handles input, rendering and storage. The engine takes moves and game state as inputs, so Node.js can check the rules without opening a browser.
+
+```sh
 node --test tests/engine.test.mjs
 ```
 
-Tests cover all nine move combinations, match completion, streaks, persistence and legacy score migration.
-
-## Author
-Prathmesh Masurkar
+The suite covers all nine move combinations, match endings, streaks, invalid moves and recovery from older or malformed saves.
