@@ -1,10 +1,10 @@
 # RPS · Rock Paper Scissors
 
-[Play against the computer](https://rock-paper-scissor-game-self-delta.vercel.app/) · [Read the game engine](rock-paper-scissor/script/engine.mjs) · [Explore the tests](tests/engine.test.mjs)
+[Play RPS](https://rpsbyprathmesh.vercel.app/) · [Read the game engine](rock-paper-scissor/script/engine.mjs) · [Explore the tests](tests/engine.test.mjs)
 
 Try a best-of-five match using only the keyboard. A tie keeps your winning streak alive, but it still counts toward the total rounds used to calculate your win rate.
 
-[![Match controls and score display](https://raw.githubusercontent.com/prathmesh-pm7/prathmesh.dev/main/about-me/images/rock-paper-scissors-preview.jpg)](https://rock-paper-scissor-game-self-delta.vercel.app/)
+[![Match controls and score display](https://raw.githubusercontent.com/prathmesh-pm7/prathmesh.dev/main/about-me/images/rock-paper-scissors-preview.jpg)](https://rpsbyprathmesh.vercel.app/)
 
 ## How to play
 
