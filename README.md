@@ -37,3 +37,7 @@ node --test tests/engine.test.mjs
 ```
 
 The suite covers all nine move combinations, match endings, streaks, invalid moves and recovery from older or malformed saves.
+
+## Security and ownership
+
+RPS is a browser-only game; saved scores are local, personal and not a trusted leaderboard or private account. No backend, database or in-app administration exists. The live deployment uses an enforced content security policy, clickjacking and MIME-sniffing protection, restricted browser permissions and HTTPS transport. Site changes are made through the owner’s authenticated GitHub/Vercel workflow; public visitors do not need a Google account or an admin role.

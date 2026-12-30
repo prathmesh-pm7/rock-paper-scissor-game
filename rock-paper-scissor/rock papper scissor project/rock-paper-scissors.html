@@ -11,37 +11,31 @@
     <p class="title">
         Rock Paper Scissors
     </p>
-    <button onclick="playGame('rock');" class="move-icon" >
+    <button type="button" data-move="rock" class="move-icon" >
         <img src="images/rock.png" class ="move" >
     </button>
 
-    <button onclick="playGame('paper');"
+    <button type="button" data-move="paper"
     class="move-icon">
         <img src="images/paper.png" class ="move">
     </button>
 
-    <button onclick="playGame('scissors');"
+    <button type="button" data-move="scissors"
     class = "move-icon">
         <img src="images/scissors.png" class ="move">
     </button>
 
     <p class="js-result win-lose-tie">
-        
+
     </p>
     <p class="js-moves">
-      
+
     </p>
     <p class="js-score score" >
 
     </p>
 
-    <button onclick="
-      score.wins = 0;
-      score.losses = 0;
-      score.ties = 0;
-      localStorage.removeItem('score');
-      updateScoreElement();"
-      class="reset">
+    <button type="button" class="reset">
       Reset Score
     </button>
 
