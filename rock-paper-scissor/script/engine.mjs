@@ -1,9 +1,11 @@
 export const MOVES = Object.freeze(['rock', 'paper', 'scissors']);
 export const MODES = Object.freeze({ endless: null, best3: 2, best5: 3 });
 const winsAgainst = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
-const count = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
+const MAX_COUNTER = Math.floor(Number.MAX_SAFE_INTEGER / 4);
+const count = value => Number.isSafeInteger(value) && value >= 0 ? Math.min(value, MAX_COUNTER) : 0;
+const increment = value => Math.min(value + 1, MAX_COUNTER);
 const totals = value => ({ wins: count(value?.wins), losses: count(value?.losses), ties: count(value?.ties) });
-const validMode = mode => Object.hasOwn(MODES, mode);
+const validMode = mode => typeof mode === 'string' && Object.hasOwn(MODES, mode);
 export function outcome(player, computer) {
   if (!MOVES.includes(player) || !MOVES.includes(computer)) throw new Error('Invalid move');
   return player === computer ? 'tie' : winsAgainst[player] === computer ? 'win' : 'loss';
@@ -18,9 +20,10 @@ export function initialState(mode = 'endless', legacy = null) {
     match: { wins: 0, losses: 0, ties: 0, last: null }, history: [],
   };
 }
-function validRound(round) {
-  return round && MOVES.includes(round.player) && MOVES.includes(round.computer)
-    && round.result === outcome(round.player, round.computer);
+function normalizeRound(round) {
+  if (!round || !MOVES.includes(round.player) || !MOVES.includes(round.computer)
+    || round.result !== outcome(round.player, round.computer)) return null;
+  return { player: round.player, computer: round.computer, result: round.result };
 }
 export function restoreState(data, legacy) {
   if (data?.version !== 2) return initialState('endless', legacy);
@@ -28,8 +31,14 @@ export function restoreState(data, legacy) {
   const s = { ...totals(data.stats), streak: count(data.stats?.streak), bestStreak: count(data.stats?.bestStreak) };
   s.streak = Math.min(s.streak, s.wins); s.bestStreak = Math.min(s.wins, Math.max(s.streak, s.bestStreak));
   state.stats = s;
-  state.match = { ...totals(data.match), last: validRound(data.match?.last) ? data.match.last : null };
-  state.history = Array.isArray(data.history) ? data.history.filter(validRound).slice(0,12) : [];
+  state.match = { ...totals(data.match), last: normalizeRound(data.match?.last) };
+  if (Array.isArray(data.history)) {
+    for (const entry of data.history) {
+      const normalized = normalizeRound(entry);
+      if (normalized) state.history.push(normalized);
+      if (state.history.length === 12) break;
+    }
+  }
   const target = MODES[state.mode];
   if (target && (state.match.wins > target || state.match.losses > target || (state.match.wins === target && state.match.losses === target))) {
     state.match = initialState(state.mode).match;
@@ -47,12 +56,12 @@ export function round(state, player, computer = computerMove()) {
   if (winner(state)) return state;
   const result = outcome(player, computer);
   const key = { win:'wins', loss:'losses', tie:'ties' }[result];
-  const stats = { ...state.stats, [key]: state.stats[key] + 1 };
-  if (result === 'win') stats.streak += 1;
+  const stats = { ...state.stats, [key]: increment(state.stats[key]) };
+  if (result === 'win') stats.streak = increment(stats.streak);
   if (result === 'loss') stats.streak = 0;
   stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
   const latest = { player, computer, result };
-  const match = { ...state.match, [key]: state.match[key] + 1, last: latest };
+  const match = { ...state.match, [key]: increment(state.match[key]), last: latest };
   return { ...state, stats, match, history: [latest, ...state.history].slice(0,12) };
 }
 export function newMatch(state, mode = state.mode) {

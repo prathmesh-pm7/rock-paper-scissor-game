@@ -1,91 +1,45 @@
-      let score = JSON.parse(localStorage.getItem('score')) || {
-        wins: 0,
-        losses: 0,
-        ties: 0
-      };
-
-      updateScoreElement();
-
-      /*
-      if (!score) {
-        score = {
-          wins: 0,
-          losses: 0,
-          ties: 0
-        };
-      }
-      */
-
-      function playGame(playerMove) {
-        const computerMove = pickComputerMove();
-
-        let result = '';
-
-        if (playerMove === 'scissors') {
-          if (computerMove === 'rock') {
-            result = 'You lose.';
-          } else if (computerMove === 'paper') {
-            result = 'You win.';
-          } else if (computerMove === 'scissors') {
-            result = 'Tie.';
-          }
-
-        } else if (playerMove === 'paper') {
-          if (computerMove === 'rock') {
-            result = 'You win.';
-          } else if (computerMove === 'paper') {
-            result = 'Tie.';
-          } else if (computerMove === 'scissors') {
-            result = 'You lose.';
-          }
-          
-        } else if (playerMove === 'rock') {
-          if (computerMove === 'rock') {
-            result = 'Tie.';
-          } else if (computerMove === 'paper') {
-            result = 'You lose.';
-          } else if (computerMove === 'scissors') {
-            result = 'You win.';
-          }
-        }
-
-        if (result === 'You win.') {
-          score.wins += 1;
-        } else if (result === 'You lose.') {
-          score.losses += 1;
-        } else if (result === 'Tie.') {
-          score.ties += 1;
-        }
-
-        localStorage.setItem('score', JSON.stringify(score));
-
-        updateScoreElement();
-
-        document.querySelector('.js-result').innerHTML = result;
-
-        document.querySelector('.js-moves').innerHTML = `  You
-        <img src="images/${playerMove}.png" class ="move">
-        <img src="images/${computerMove}.png" class ="move">
-        Computer`;
-      }
-
-      function updateScoreElement() {
-        document.querySelector('.js-score')
-          .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
-      }
-
-      function pickComputerMove() {
-        const randomNumber = Math.random();
-
-        let computerMove = '';
-
-        if (randomNumber >= 0 && randomNumber < 1 / 3) {
-          computerMove = 'rock';
-        } else if (randomNumber >= 1 / 3 && randomNumber < 2 / 3) {
-          computerMove = 'paper';
-        } else if (randomNumber >= 2 / 3 && randomNumber < 1) {
-          computerMove = 'scissors';
-        }
-
-        return computerMove;
-      }
+// Original browser-only demo. Treat local storage as untrusted input.
+'use strict';
+const moves = ['rock', 'paper', 'scissors'];
+const beats = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
+const maximum = Math.floor(Number.MAX_SAFE_INTEGER / 4);
+const count = value => Number.isSafeInteger(value) && value >= 0 ? Math.min(value, maximum) : 0;
+function savedScore() {
+  try {
+    const data = JSON.parse(localStorage.getItem('score'));
+    return { wins: count(data?.wins), losses: count(data?.losses), ties: count(data?.ties) };
+  } catch { return { wins: 0, losses: 0, ties: 0 }; }
+}
+let score = savedScore();
+function saveScore() {
+  try { localStorage.setItem('score', JSON.stringify(score)); } catch { /* Game remains playable. */ }
+}
+function updateScoreElement() {
+  document.querySelector('.js-score').textContent = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`;
+}
+function moveImage(move) {
+  const image = document.createElement('img');
+  image.className = 'move';
+  image.src = `images/${move}.png`;
+  image.alt = move;
+  return image;
+}
+function playGame(playerMove) {
+  if (!moves.includes(playerMove)) return;
+  const computerMove = moves[Math.floor(Math.random() * moves.length)];
+  const key = playerMove === computerMove ? 'ties' : beats[playerMove] === computerMove ? 'wins' : 'losses';
+  score[key] = Math.min(score[key] + 1, maximum);
+  saveScore();
+  updateScoreElement();
+  document.querySelector('.js-result').textContent = { wins: 'You win.', losses: 'You lose.', ties: 'Tie.' }[key];
+  document.querySelector('.js-moves').replaceChildren('You ', moveImage(playerMove), moveImage(computerMove), ' Computer');
+}
+for (const button of document.querySelectorAll('[data-move]')) {
+  button.addEventListener('click', () => playGame(button.dataset.move));
+}
+document.querySelector('.reset').addEventListener('click', () => {
+  score = { wins: 0, losses: 0, ties: 0 };
+  try { localStorage.removeItem('score'); } catch { /* Ignore unavailable storage. */ }
+  updateScoreElement();
+});
+updateScoreElement();
