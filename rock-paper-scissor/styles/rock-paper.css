@@ -88,58 +88,110 @@ button,a{touch-action:manipulation}
   .moves button{padding:10px 6px 8px}.moves img{width:48px;height:48px}
 }
 
-/* RPS Arena: deliberate, punchy arcade identity, no flashing or timers. */
-:root{--bg:#f3f0e9;--surface:#fff9ea;--ink:#222b3b;--muted:#4a5d73;--line:#b8c5d7;--soft:#e4e9f5;--blue:#314dc0;--blue-soft:#d9e4fd;--win:#28563e;--win-soft:#dce9db;--loss:#a73b2e;--loss-soft:#f4ded4;--shadow:none}
-:root[data-theme=dark]{--bg:#151c2c;--surface:#202b42;--ink:#fff4df;--muted:#c4d1e4;--line:#526586;--soft:#32415d;--blue:#b5c8ff;--blue-soft:#263969;--win:#b9e0c2;--win-soft:#294a3d;--loss:#ffc0ac;--loss-soft:#552e32;--shadow:none}
-body{font-family:var(--sans)}.topbar{border-bottom:1px solid var(--line)}.topbar-inner{max-width:1220px}.brand-mark{border-radius:6px;background:var(--blue);color:var(--surface);font-weight:900}.intro h1{font-weight:950;letter-spacing:-.035em}.intro .subtitle{font-size:14px}.intro .overline{color:var(--blue)}
-.layout{max-width:1220px}.workspace{grid-template-columns:minmax(0,2.1fr) minmax(273px,.8fr);gap:14px}.play-panel,.stats-panel{border-radius:15px;border:1px solid var(--line);box-shadow:none}.play-panel .panel-top h2{font-weight:850;letter-spacing:-.025em}.panel-top .overline{color:var(--muted)}
-.opponents{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.opponents button,.modes button{border-radius:7px;font-weight:750}.opponents button[aria-pressed=true]{color:var(--surface);background:var(--blue);border-color:var(--blue)}
-.modes{border-radius:8px}.arena{gap:8px;background:var(--bg);border-radius:14px;padding:6px;border:1px solid var(--line)}.competitor{border-radius:11px;background:var(--surface);border-color:var(--line)}.competitor:first-child{border-top:3px solid var(--blue)}.competitor:last-child{border-top:3px solid #ba7259}.player-header{letter-spacing:.05em}.player-header strong{font-size:34px;font-weight:900}.versus{background:var(--blue);color:var(--surface);border-color:var(--bg);font-size:13px}.hand-empty{border-style:solid;background:var(--soft);font-size:28px}.round-result{border-radius:9px;font-weight:650}.round-result h3{font-weight:900}.moves{gap:6px}.moves button{border-radius:10px;background:var(--soft);border-bottom:4px solid var(--line)}.moves button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--blue)}.moves button:active:not(:disabled){transform:translateY(1px)}.moves strong{font-weight:850}.replay-button{background:var(--blue);color:var(--surface);font-weight:850;border:0;border-radius:10px}.score-grid>div{border-radius:9px}.score-grid strong{font-weight:900}.strategy-info{font-size:11px;color:var(--muted);margin-top:6px}.rules{border-color:var(--line)}
-:root[data-theme=dark] .secondary-button.highlight{color:#1c2026;background:var(--blue)}.reveal .hand img{animation-duration:.23s}
+/* RPS console: slate arena, editorial ivory shell, one cobalt action color. */
+:root{color-scheme:light;--bg:#f5f3ee;--surface:#fffdf7;--ink:#16202e;--muted:#4c5864;--line:#d3d6d8;--soft:#f0eee8;--blue:#244ca7;--blue-soft:#e6ecfa;--win:#2e6650;--win-soft:#e7f0e9;--loss:#8f4536;--loss-soft:#f6e7e1;--shadow:none}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a29;--surface:#1a2434;--ink:#f5f3eb;--muted:#c0c9d8;--line:#46556d;--soft:#233147;--blue:#a9c0ff;--blue-soft:#283b65;--win:#a8d4b9;--win-soft:#273d35;--loss:#e4a994;--loss-soft:#463532;--shadow:none}
+body{font-family:var(--sans)}
+.topbar{background:#182438;color:#fffaf0;border-bottom:1px solid #182438}
+.topbar-inner{max-width:1190px;padding-block:10px}
+.brand-mark{background:#fffaf0;color:#182438;border-radius:2px;font-weight:900}
+.brand{font-size:15px;letter-spacing:-.01em}.source-link{color:#c6d0dd}
+.theme-toggle{border:1px solid #637084;color:#fffaf0;border-radius:4px}
+.theme-toggle:hover{background:#273851}
+#theme-icon{font-size:16px}
+.layout{max-width:1190px}
+.intro{margin-bottom:20px}.intro h1{font-weight:900;letter-spacing:-.045em;line-height:.98;font-size:clamp(2.1rem,4vw,3.25rem)}.intro .overline{color:var(--blue);letter-spacing:.12em}.intro .subtitle{font-size:14px}
+.workspace{grid-template-columns:minmax(0,2fr) minmax(278px,.83fr);gap:14px}
+.play-panel,.stats-panel{border-radius:8px;border:1px solid var(--line);box-shadow:none}
+.panel-top h2{font-weight:800;letter-spacing:-.035em}.play-panel .panel-top .overline{display:none}.play-panel .panel-top h2{margin-top:0}
+.secondary-button{border-radius:4px}
+.opponents{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:10px}
+.opponents button,.modes button{font-weight:700;border-radius:4px}
+.opponents button[aria-pressed=true]{color:white;background:#244ca7;border-color:#244ca7}
+:root[data-theme=dark] .opponents button[aria-pressed=true]{background:#365cb6;border-color:#7796d8;color:#fff}
+.modes{border-radius:5px;background:var(--soft)}
+.modes button[aria-pressed=true]{color:var(--blue);border-color:var(--line);background:var(--surface);box-shadow:none}
+.stage-header{font-family:var(--mono);letter-spacing:.025em}
+.arena{background:#182438;border:1px solid #182438;border-radius:7px;padding:7px;gap:7px}
+.competitor{background:#26364e;border:1px solid #465975;border-radius:5px;color:#fffaf0}
+.player-header{color:#c7d3e3;border-bottom:1px solid #526582;letter-spacing:.045em}
+.player-header strong{color:#fffaf0;font-size:34px;font-weight:850;letter-spacing:-.045em}
+.competitor:first-child .player-header span{color:#c5d7ff}
+.competitor:last-child .player-header span{color:#e5ebf3}
+.competitor p{color:#d5deea}
+.versus{background:#fffaf0;color:#182438;border-color:#182438;font-size:11px;border-width:3px}
+.hand{min-height:0;overflow:hidden}.hand img{width:96px;height:96px;max-width:100%;max-height:100%;object-fit:contain}.hand-empty{background:#1c2a40;color:#aebdd5;border:1px solid #697c98}
+.round-result{background:var(--soft);border-color:var(--line);border-radius:5px}.round-result h3{font-weight:800}.round-result p{font-weight:500}
+.round-result[data-result=win]{background:var(--win-soft);border-color:var(--win);color:var(--win)}
+.round-result[data-result=loss]{background:var(--loss-soft);border-color:var(--loss);color:var(--loss)}
+.round-result[data-result=tie]{background:#f2ebd8;border-color:#a47a23;color:#75551e}
+:root[data-theme=dark] .round-result[data-result=tie]{background:#423b2e;border-color:#c7a266;color:#f0d6a3}
+:root[data-theme=dark] .history-result.tie{background:#423b2e;color:#f0d6a3}
+.moves{gap:7px}.moves button{background:var(--surface);border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:5px;transition:border-color .15s,transform .15s}
+.moves button:hover:not(:disabled),.moves button:focus-visible:not(:disabled){background:var(--blue-soft);border-color:var(--blue)}
+.moves button:active:not(:disabled){transform:translateY(1px)}
+.moves img{background:#182438;border-radius:5px;padding:6px}
+.moves strong{font-weight:780;color:var(--ink)}
+.moves kbd{color:var(--muted);background:var(--soft)}
+.replay-button{background:#244ca7;color:#fff;border:1px solid #244ca7;border-radius:5px;font-weight:800}
+.replay-button:hover:not(:disabled){background:#193b87;color:#fff}
+.score-grid>div{border-radius:4px;background:var(--soft)}.score-grid strong{font-weight:840}
+.strategy-info{font-size:11px;color:var(--muted);margin-top:6px}
+.rules{border-color:var(--line)}
+:root[data-theme=dark] .secondary-button.highlight{color:#fff;background:#365cb6;border-color:#7796d8}
+.reveal .hand img{animation-duration:.23s}
 @media(prefers-reduced-motion:reduce){.reveal .hand img{animation:none}.moves button{transition:none;transform:none!important}}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}}
-@media(max-width:540px){.play-panel,.stats-panel{border-radius:12px}.arena{padding:4px;gap:4px}.competitor{border-radius:7px}.player-header strong{font-size:26px}.versus{font-size:10px;padding:6px}.hand-empty{font-size:22px}.moves button{border-radius:7px;border-bottom-width:3px}.opponents button{font-size:11px}.strategy-info{font-size:10px}.moves button:hover:not(:disabled){transform:none}}
-@media(max-width:540px) and (max-height:650px){.arena{padding:2px}.competitor{padding-block:4px}.stage-header{padding-top:4px}.play-panel{padding:8px}.opponents button{padding:3px}.strategy-info{display:none}.strategy-info:not([hidden]){display:block;font-size:10px;line-height:1.1}}
-
-/* Avoid the light-theme flash while the stored theme is restored. */
-.moves button{transition:transform .15s,border-color .15s}
-.round-result p{font-weight:500}
-/* Keep hand art fully inside its arena tile, and distinguish draws from wins. */
-.hand{min-height:0;overflow:hidden}
-.hand img{height:96px;width:96px;max-height:100%;max-width:100%;object-fit:contain}
-.round-result[data-result=tie]{background:#dbe2e5;border-color:#738b9f;color:#31495d}
-:root[data-theme=dark] .round-result[data-result=tie]{background:#35434d;border-color:#9bb0bd;color:#e3edf1}
-:root[data-theme=dark] .history-result.tie{background:#35434d;color:#e3edf1}
-@media(max-width:540px){.hand img{height:52px;width:52px}}
-
-/* Retro sports arcade: confident solid colors without neon or glow. */
-:root[data-theme=dark] .competitor:first-child{border-top-color:#7798e5}
-:root[data-theme=dark] .competitor:last-child{border-top-color:#e0523d}
-:root[data-theme=dark] .brand-mark,:root[data-theme=dark] .opponents button[aria-pressed=true],:root[data-theme=dark] .versus,:root[data-theme=dark] .replay-button{color:#fff4df;background:#355dcb}
-:root[data-theme=dark] .moves button:hover:not(:disabled){background:#415782;border-color:#fff4df}
-:root[data-theme=dark] .rate strong{color:#fff4df}
-:root[data-theme=dark] .intro .overline{color:#b5c8ff}
-
-/* Solid, immediately recognizable game pieces; accessible text on each color. */
-.arena{border-width:2px}
-.competitor:first-child{background:#e0e8fb;border-color:#355dcb;border-top:4px solid #355dcb}
-.competitor:last-child{background:#f7e0d3;border-color:#ac4938;border-top:4px solid #e0523d}
-:root[data-theme=dark] .competitor:first-child{background:#293e76;border-color:#7798e5;border-top-color:#7798e5}
-:root[data-theme=dark] .competitor:last-child{background:#63352f;border-color:#ce7663;border-top-color:#e0523d}
-:root[data-theme=dark] .competitor .player-header,:root[data-theme=dark] .competitor p{color:#fff4df}
-:root[data-theme=dark] .hand-empty{background:#182238;color:#d8e3ff;border-color:#7798e5}
-:root[data-theme=dark] .competitor:last-child .hand-empty{background:#3b2525;color:#fff4df;border-color:#ce7663}
-.moves button[data-move=rock],:root[data-theme=dark] .moves button[data-move=rock]{background:#355dcb;color:#fff4df;border-color:#7995df;border-bottom-color:#223a89}
-.moves button[data-move=paper],:root[data-theme=dark] .moves button[data-move=paper]{background:#ad4035;color:#fff4df;border-color:#e0523d;border-bottom-color:#773226}
-.moves button[data-move=scissors],:root[data-theme=dark] .moves button[data-move=scissors]{background:#f2b842;color:#182238;border-color:#c49330;border-bottom-color:#a6761f}
-.moves button:hover:not(:disabled),:root[data-theme=dark] .moves button:hover:not(:disabled){filter:brightness(1.08);border-color:#fff4df}
-.moves kbd{background:#182238;color:#fff4df;border-color:#667b9f}
-.moves button[data-move=scissors] kbd{background:#fff4df;color:#182238;border-color:#b78932}
-:root[data-theme=dark] .modes button[aria-pressed=true]{background:#355dcb;color:#fff4df;border-color:#7798e5}
-:root[data-theme=dark] .brand-mark,:root[data-theme=dark] .versus{background:#f2b842;color:#182238}
-:root[data-theme=dark] .round-result[data-result=win]{background:#294a3d;color:#d0e9d0;border-color:#96c8a5}
-:root[data-theme=dark] .round-result[data-result=loss]{background:#552e32;color:#ffc0ac;border-color:#e0523d}
-:root[data-theme=dark] .round-result[data-result=tie]{background:#293e76;color:#dbe6ff;border-color:#7798e5}
-@media(prefers-reduced-motion:reduce){.moves button:hover:not(:disabled){transform:none}}
-/* The existing yellow hand art needs a dark backing on a gold tile. */
-.moves button[data-move=scissors] img{background:#182238;border-radius:50%;padding:5px}
+@media(max-width:540px){
+ .topbar-inner{padding-block:4px}
+ .play-panel,.stats-panel{border-radius:6px}
+ .arena{padding:4px;gap:4px}.competitor{border-radius:4px}.player-header strong{font-size:25px}
+ .versus{font-size:10px;padding:6px}.hand-empty{font-size:22px}
+ .hand img{width:52px;height:52px}
+ .moves button{border-radius:4px;min-height:65px}.moves img{padding:4px}
+ .opponents button{font-size:11px}.strategy-info{font-size:10px}
+ .moves button:hover:not(:disabled){transform:none}
+}
+@media(max-width:540px) and (max-height:650px){
+ .arena{padding:2px}.competitor{padding-block:4px}.stage-header{padding-top:4px}.play-panel{padding:8px}
+ .opponents button{padding:3px}.strategy-info{font-size:10px;line-height:1.1}
+}
+/* C: Modern friendly game, one rich teal accent, flat rounded board. */
+:root{--bg:#e8f0ef;--surface:#fff;--ink:#193634;--muted:#4c6361;--line:#bed4d0;--soft:#edf5f3;--blue:#08756b;--blue-soft:#d3eee8;--win:#28634f;--win-soft:#e1f1e4;--loss:#924b41;--loss-soft:#f7e7e3}
+.topbar{background:#fff;color:#193634;border-bottom:1px solid #bed4d0}.brand-mark{background:#08756b;color:#fff;border-radius:8px}.source-link,.theme-toggle{color:#193634}.theme-toggle{border-color:#bed4d0}.theme-toggle:hover{background:#edf5f3}
+.intro h1{font-weight:850;letter-spacing:-.06em;text-transform:none}.intro .overline{letter-spacing:.07em}
+.workspace{grid-template-columns:minmax(0,2fr) minmax(265px,.82fr);gap:16px}
+.play-panel,.stats-panel{border-radius:21px;border:1px solid #bed4d0}
+.play-panel .panel-top h2{font-size:22px}
+.opponents button,.modes button{border-radius:20px}.opponents button[aria-pressed=true]{background:#08756b;border-color:#08756b;color:white}.modes{background:#edf5f3;border-radius:24px}.modes button[aria-pressed=true]{border:1px solid #9bc8bf;background:#d3eee8;color:#075e57}
+.arena{border:0;background:#d3eee8;border-radius:22px;padding:10px;gap:8px}.competitor{border:none;background:#f7fcfb;color:#193634;border-radius:16px}.player-header{border:0;color:#4c6361}.player-header strong{color:#08756b;font-size:34px}.competitor:first-child .player-header span,.competitor:last-child .player-header span{color:#4c6361}.competitor p{color:#3b605b}
+.hand{height:106px}.hand img{height:89px;width:89px}.hand-empty{background:#d3eee8;border:0;color:#08756b}.versus{background:#08756b;color:white;border-color:#d3eee8;border-radius:50%}
+.round-result{border-radius:12px;border:0}.moves{gap:8px}.moves button{background:#edf5f3;border:1px solid #bed4d0;border-bottom:3px solid #9cbbb6;border-radius:18px;padding:9px 6px}.moves img{background:white;border-radius:50%;padding:5px;border:1px solid #bed4d0}.moves button:hover:not(:disabled){background:#d3eee8}
+.score-grid>div{border-radius:12px;background:#edf5f3}.replay-button{background:#08756b;border-color:#08756b;border-radius:16px;color:white}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}}
+@media(max-width:540px){.play-panel,.stats-panel{border-radius:16px}.play-panel .panel-top h2{font-size:18px}.arena{border-radius:16px;padding:5px;gap:5px}.competitor{border-radius:12px;padding:5px 8px}.hand{height:61px}.hand img{height:51px;width:51px}.player-header strong{font-size:27px}.moves button{min-height:64px;border-radius:12px;padding:5px 4px}.moves img{padding:4px}.round-result{border-radius:11px}.opponents button{font-size:11px}}
+/* The approved Studio design also has a coherent optional dark theme. */
+:root[data-theme=dark]{--bg:#142421;--surface:#1d302c;--ink:#f2f6f3;--muted:#b9cec7;--line:#48665d;--soft:#29443d;--blue:#8bd4c3;--blue-soft:#365d52;--win:#b8dbbf;--win-soft:#2a4938;--loss:#ecb0a6;--loss-soft:#4a3532}
+:root[data-theme=dark] .topbar{background:#172923;border-bottom-color:#48665d;color:#f2f6f3}
+:root[data-theme=dark] .brand-mark{background:#8bd4c3;color:#142421}
+:root[data-theme=dark] .source-link,:root[data-theme=dark] .theme-toggle{color:#e4f0eb}
+:root[data-theme=dark] .theme-toggle{border-color:#48665d}
+:root[data-theme=dark] .theme-toggle:hover{background:#29443d}
+:root[data-theme=dark] .play-panel,:root[data-theme=dark] .stats-panel{border-color:#48665d}
+:root[data-theme=dark] .modes{background:#29443d}
+:root[data-theme=dark] .modes button[aria-pressed=true]{background:#365d52;border-color:#79beac;color:#eaf9f3}
+:root[data-theme=dark] .opponents button[aria-pressed=true],:root[data-theme=dark] .replay-button,:root[data-theme=dark] .secondary-button.highlight{background:#2d7061;border-color:#79beac;color:#fff}
+:root[data-theme=dark] .arena{background:#365d52}
+:root[data-theme=dark] .competitor{background:#203a33;color:#eaf9f3}
+:root[data-theme=dark] .player-header strong{color:#8bd4c3}
+:root[data-theme=dark] .competitor:first-child .player-header span,:root[data-theme=dark] .competitor:last-child .player-header span,:root[data-theme=dark] .competitor p{color:#c5dfd5}
+:root[data-theme=dark] .hand-empty{background:#365d52;color:#bce4d8}
+:root[data-theme=dark] .versus{background:#8bd4c3;color:#142421;border-color:#365d52}
+:root[data-theme=dark] .moves button{background:#29443d;border-color:#48665d;border-bottom-color:#79beac}
+:root[data-theme=dark] .moves button:hover:not(:disabled){background:#365d52;border-color:#8bd4c3}
+:root[data-theme=dark] .moves img{background:#203a33;border-color:#48665d}
+:root[data-theme=dark] .score-grid>div{background:#29443d}
+@media(max-width:540px) and (max-height:650px){
+ .arena{padding:3px}.competitor{padding-block:3px}.hand{height:52px}.hand img{width:46px;height:46px}
+ .opponents{margin-top:5px}.round-result{min-height:50px}.moves button{min-height:62px}
+}

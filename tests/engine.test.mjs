@@ -35,3 +35,14 @@ test('strategy only counters prior moves; cold start and exploration remain rand
  const tie=[...history.slice(0,2),...Array(2).fill({player:'paper',computer:'rock',result:'win'})];
  assert.equal(strategyMove(tie,()=>.99),'scissors');
 });
+// Studio is purely a visual treatment; the ordinary and Strategy engines share no scores.
+test('strategy prediction cannot change or read an unsubmitted current move',()=>{
+ const prior=Array.from({length:8},()=>({player:'paper',computer:'rock',result:'win'}));
+ const computer=strategyMove(prior,()=>.95);
+ const classic=initialState();
+ const strategy=round(initialState(),'paper',computer);
+ assert.equal(computer,'scissors');
+ assert.equal(strategy.stats.losses,1);
+ assert.equal(totalRounds(classic.stats),0);
+ assert.equal(prior.length,8);
+});
