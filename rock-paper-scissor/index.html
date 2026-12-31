@@ -17,7 +17,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./" aria-label="RPS home"><span class="brand-mark" aria-hidden="true">RPS</span><span>Rock Paper Scissors</span></a>
-      <div class="header-actions"><a class="source-link" href="https://github.com/prathmesh-pm7/rps" target="_blank" rel="noopener noreferrer">Source ↗</a><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
+      <div class="header-actions"><a class="source-link" href="https://github.com/prathmesh-pm7/rps" target="_blank" rel="noopener noreferrer">Source</a><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark mode</span></button></div>
     </div>
   </header>
   <main class="layout">
@@ -55,17 +55,17 @@
         <div class="panel-top"><div><p class="overline">YOUR RECORD</p><h2 id="stats-title">Lifetime stats</h2></div><button type="button" id="reset-stats" class="text-button">Reset</button></div>
         <div class="score-grid"><div><span>Wins</span><strong id="wins" class="win-color">0</strong></div><div><span>Losses</span><strong id="losses" class="loss-color">0</strong></div><div><span>Ties</span><strong id="ties">0</strong></div></div>
         <div class="rate"><div><span>Round win rate</span><strong id="win-rate">0%</strong></div><progress id="win-meter" max="100" value="0" aria-label="Win rate"></progress><p>Wins divided by all rounds, including ties.</p></div>
-        <div class="stat-rows"><div><span>Decisive win rate (no ties)</span><strong id="decisive-win-rate">—</strong></div><div><span>Best-of matches (new record)</span><strong id="completed-matches">0 W / 0 L</strong></div><div><span>Total rounds</span><strong id="total-rounds">0</strong></div><div><span>Current win streak</span><strong id="streak">0</strong></div><div><span>Best win streak</span><strong id="best-streak">0</strong></div></div>
+        <div class="stat-rows"><div><span>Decisive win rate (no ties)</span><strong id="decisive-win-rate">—</strong></div><div><span>Best-of match record</span><strong id="completed-matches">0 W / 0 L</strong></div><div><span>Total rounds</span><strong id="total-rounds">0</strong></div><div><span>Current win streak</span><strong id="streak">0</strong></div><div><span>Best win streak</span><strong id="best-streak">0</strong></div></div>
         <div class="history-heading"><h3>Recent rounds</h3><span>LAST 12</span></div>
         <p id="history-empty" class="empty-history">Your history will appear after your first move.</p>
         <ol class="history-list" id="history-list" aria-label="Recent rounds"></ol>
-        <p class="local-note">Your computer record and preferences are saved on this browser. Local two-player games are separate; they don’t count toward this record. Ties don’t break a win streak. Best-of match results count newly completed matches only; earlier versions saved only round results.</p>
+        <p class="local-note">Computer scores stay on this browser. Two-player games are separate. Ties keep win streaks intact. Match totals start from this update; older round totals are retained.</p>
         <a class="jump-link" href="#game-title">Back to play ↑</a>
       </aside>
     </div>
     <section class="rules" aria-labelledby="rules-title"><div><p class="overline">HOW TO PLAY</p><h2 id="rules-title">Three moves. Simple rules.</h2></div><div class="rule-list"><div><span>Rock</span><span>beats</span><strong>Scissors</strong></div><div><span>Paper</span><span>beats</span><strong>Rock</strong></div><div><span>Scissors</span><span>beats</span><strong>Paper</strong></div></div><p>Same move? It’s a tie. Computer moves are chosen randomly, independently of yours.</p></section>
   </main>
-  <footer><span>Built by <a href="https://prathmesh-pm7.vercel.app/" target="_blank" rel="noopener noreferrer">Prathmesh Masurkar ↗</a></span><span>HTML · CSS · JavaScript</span> <span class="legal-links"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms &amp; conditions</a></span> <span id="offline-status" role="status" aria-live="polite"></span></footer>
+  <footer><span>Built by <a href="https://prathmesh-pm7.vercel.app/" target="_blank" rel="noopener noreferrer">Prathmesh Masurkar</a></span><span>HTML · CSS · JavaScript</span> <span class="legal-links"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms &amp; conditions</a></span> <span id="offline-status" role="status" aria-live="polite"></span></footer>
   <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset your record?</h2><p>This clears the scores, streaks and recent rounds saved on this browser.</p><form method="dialog" class="dialog-actions"><button class="secondary-button" value="cancel" autofocus>Cancel</button><button id="reset-confirm" class="danger-button" type="button">Reset stats</button></form></dialog>
   <script src="install.js" defer></script>
 </body>

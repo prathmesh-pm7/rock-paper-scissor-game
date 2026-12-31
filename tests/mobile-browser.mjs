@@ -44,7 +44,7 @@ try{
   for(const name of ['Play Rock','Play Paper','Play Scissors']){
    const control=page.getByRole('button',{name});
    const box=await target(control,name);
-   if(mobile)assert(box.y+box.height<=viewport.height+2,'Move must be reachable without scroll '+JSON.stringify(box));
+   if(mobile||viewport.width===1366)assert(box.y+box.height<=viewport.height+2,'Move must be reachable without scroll '+JSON.stringify(box));
   }
   await page.getByRole('button',{name:'Best of 3',exact:true}).click();
   await page.getByRole('button',{name:'Play Rock'}).click();

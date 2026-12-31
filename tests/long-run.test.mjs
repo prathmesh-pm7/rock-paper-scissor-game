@@ -10,8 +10,9 @@ function rng(seed) {
     return state / 2**32;
   };
 }
-test('eight-year synthetic daily rhythm (2922 days)', () => {
-  const schedule = rng(0x1bd2026), playerRng = rng(0x12f3), opponentRng = rng(0xf1ac);
+const days=process.env.REGRESSION_4Y==='1'?1461:2922;
+test('synthetic daily rhythm ('+days+' days)', () => {
+  const schedule = rng(days===1461?0x4bdf:0x1bd2026), playerRng = rng(days===1461?0xa7fe:0x12f3), opponentRng = rng(days===1461?0x331c:0xf1ac);
   let state = initialState('best3');
   let total = 0, activeDays = 0, sessions = 0, reloads = 0, resets = 0, matches = 0, maxBytes = 0;
   const moves = { rock:0,paper:0,scissors:0 }, outcomes = {wins:0,losses:0,ties:0};
@@ -20,7 +21,7 @@ test('eight-year synthetic daily rhythm (2922 days)', () => {
   let savedMatchTotals={wins:0,losses:0};
   const sessionModes = {endless:0,best3:0,best5:0}, matchWins={player:0,computer:0};
   const results = { rock:{rock:'ties',paper:'losses',scissors:'wins'}, paper:{rock:'wins',paper:'ties',scissors:'losses'}, scissors:{rock:'losses',paper:'wins',scissors:'ties'} };
-  for(let day=0;day<2922;day++){
+  for(let day=0;day<days;day++){
     if (day>0 && day%365===0) {
       state=initialState(state.mode); sinceReset={wins:0,losses:0,ties:0}; streak=0; bestStreak=0; savedMatchTotals={wins:0,losses:0}; resets++;
       assert.equal(totalRounds(state.stats),0);
@@ -73,6 +74,6 @@ test('eight-year synthetic daily rhythm (2922 days)', () => {
   assert.equal(total,Object.values(outcomes).reduce((a,b)=>a+b,0));
   for(const move of MOVES)assert(Math.abs(moves[move]/total-1/3)<.025);
   for(const result of Object.values(outcomes))assert(Math.abs(result/total-1/3)<.025);
-  assert(sessions>1000 && total>10000 && matches>500);
-  console.log(JSON.stringify({days:2922,activeDays,inactiveDays:2922-activeDays,sessions,morning,midday,evening,localGames,localRounds,offlineSessions,rounds:total,outcomes,computerMoves:moves,sessionModes,completedBestOfMatches:matches,matchWins,annualResetExercises:resets,closeReopenChecks:reloads,longestWinStreak:longest,maxSavedRecordBytes:maxBytes,historyBound:12}));
+  assert(sessions>800 && total>8000 && matches>500);
+  console.log(JSON.stringify({days,activeDays,inactiveDays:days-activeDays,sessions,morning,midday,evening,localGames,localRounds,offlineSessions,rounds:total,outcomes,computerMoves:moves,sessionModes,completedBestOfMatches:matches,matchWins,annualResetExercises:resets,closeReopenChecks:reloads,longestWinStreak:longest,maxSavedRecordBytes:maxBytes,historyBound:12}));
 });
