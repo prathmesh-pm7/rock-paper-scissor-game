@@ -24,7 +24,7 @@ function activeState() { return opponent === 'local' ? local : soloState(); }
 function clearLocalTurn() { phase = 'p1'; firstMove = null; }
 
 let theme = read(THEME);
-if (theme !== 'dark' && theme !== 'light') theme = 'dark';
+if (theme !== 'dark' && theme !== 'light') theme = 'light';
 function setTheme(next) {
   theme = next; document.documentElement.dataset.theme = theme;
   $('theme-toggle').setAttribute('aria-pressed', String(theme === 'dark'));
