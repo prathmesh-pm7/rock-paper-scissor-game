@@ -54,3 +54,5 @@ This is a web release, not an Android store release. Before any store submission
 ### Quick mobile play
 
 Pick a game mode and play the computer, or choose **Two players** for private pass-and-play on the same device. Choose each move separately, pass the phone, reveal both moves, then use Next round or Play again. Local two-player matches never affect the saved computer record. Offline play remains available after the public game shell is cached.
+
+Round win rate includes ties; decisive rate excludes ties. Best-of match totals start with this release; existing round history and scores are kept.

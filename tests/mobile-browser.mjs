@@ -50,6 +50,8 @@ try{
   await page.getByRole('button',{name:'Play Rock'}).click();
   await page.getByRole('button',{name:'Play Rock'}).click();
   await page.getByText('You won the match!',{exact:true}).waitFor();
+  assert.equal(await page.locator('#completed-matches').textContent(),'1 W / 0 L');
+  assert.equal(await page.locator('#decisive-win-rate').textContent(),'100%');
   assert.equal(await moves.isVisible(),false);
   const replay=page.getByRole('button',{name:'Play again ↻'});
   await target(replay,'Play again');
@@ -61,6 +63,7 @@ try{
   await page.reload();
   await page.getByRole('button',{name:'Play Rock'}).click();
   assert.equal(await page.locator('#total-rounds').textContent(),'3');
+  assert.equal(await page.locator('#completed-matches').textContent(),'1 W / 0 L');
   // Cancelling a mode change must not discard an unfinished match.
   page.once('dialog',dialog=>dialog.dismiss());
   await page.getByRole('button',{name:'Best of 5',exact:true}).click();
@@ -93,6 +96,7 @@ try{
   await page.getByRole('button',{name:'Play Paper'}).click();
   await page.getByRole('button',{name:'vs Computer',exact:true}).click();
   assert.equal(await page.locator('#total-rounds').textContent(),'3');
+  assert.equal(await page.locator('#completed-matches').textContent(),'1 W / 0 L');
   assert.equal(await page.evaluate(()=>localStorage.getItem('rps-game-v2')),saved);
   await page.getByRole('button',{name:'Two players',exact:true}).click();
   await page.getByText('Player 1: choose secretly',{exact:true}).waitFor();

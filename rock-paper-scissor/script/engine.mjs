@@ -17,7 +17,7 @@ export function initialState(mode = 'endless', legacy = null) {
   return {
     version: 2, mode: validMode(mode) ? mode : 'endless',
     stats: { ...totals(legacy), streak: 0, bestStreak: 0 },
-    match: { wins: 0, losses: 0, ties: 0, last: null }, history: [],
+    match: { wins: 0, losses: 0, ties: 0, last: null }, matchStats: { wins: 0, losses: 0 }, history: [],
   };
 }
 function normalizeRound(round) {
@@ -31,6 +31,8 @@ export function restoreState(data, legacy) {
   const s = { ...totals(data.stats), streak: count(data.stats?.streak), bestStreak: count(data.stats?.bestStreak) };
   s.streak = Math.min(s.streak, s.wins); s.bestStreak = Math.min(s.wins, Math.max(s.streak, s.bestStreak));
   state.stats = s;
+  // Earlier builds did not keep match totals; do not reconstruct or invent them.
+  state.matchStats = { wins: count(data.matchStats?.wins), losses: count(data.matchStats?.losses) };
   state.match = { ...totals(data.match), last: normalizeRound(data.match?.last) };
   if (Array.isArray(data.history)) {
     for (const entry of data.history) {
@@ -62,7 +64,13 @@ export function round(state, player, computer = computerMove()) {
   stats.bestStreak = Math.max(stats.bestStreak, stats.streak);
   const latest = { player, computer, result };
   const match = { ...state.match, [key]: increment(state.match[key]), last: latest };
-  return { ...state, stats, match, history: [latest, ...state.history].slice(0,12) };
+  const matchWinner = winner({ ...state, match });
+  const matchStats = { ...state.matchStats };
+  if (matchWinner) {
+    const matchKey = matchWinner === 'player' ? 'wins' : 'losses';
+    matchStats[matchKey] = increment(matchStats[matchKey]);
+  }
+  return { ...state, stats, match, matchStats, history: [latest, ...state.history].slice(0,12) };
 }
 export function newMatch(state, mode = state.mode) {
   if (!validMode(mode)) throw new Error('Invalid mode');
@@ -71,5 +79,10 @@ export function newMatch(state, mode = state.mode) {
 export function totalRounds(stats) { return stats.wins + stats.losses + stats.ties; }
 export function winRate(stats) {
   const total = totalRounds(stats);
-  return total ? Math.round(stats.wins / total * 100) : 0;
+  return total ? Math.round(100 * stats.wins / total) : 0;
+}
+
+export function decisiveWinRate(stats) {
+  const total = stats.wins + stats.losses;
+  return total ? Math.round(100 * stats.wins / total) : null;
 }
