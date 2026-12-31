@@ -22,38 +22,45 @@
   </header>
   <main class="layout">
     <section class="intro">
-      <div><p class="overline">ROCK PAPER SCISSORS</p><h1>RPS</h1><p class="subtitle">Pick a move. Outsmart the computer. Play another round.</p></div>
+      <div><p class="overline">ROCK PAPER SCISSORS</p><h1>RPS</h1><p class="subtitle">Play the computer or pass one device between two players.</p></div>
       <div class="shortcuts"><span>KEYBOARD</span><div><kbd>R</kbd> Rock <kbd>P</kbd> Paper <kbd>S</kbd> Scissors</div></div>
     </section>
     <div class="workspace">
       <section class="play-panel" aria-labelledby="game-title">
         <div class="panel-top"><div><p class="overline">GAME MODE</p><h2 id="game-title">Choose your match</h2></div><button id="new-match" class="secondary-button" type="button" title="Start a new match (N)">↻ New match</button></div>
+        <div class="opponents" role="group" aria-label="Opponent">
+          <button data-opponent="computer" type="button" aria-pressed="true">vs Computer</button><button data-opponent="local" type="button" aria-pressed="false">Two players</button>
+        </div>
         <div class="modes" role="group" aria-label="Match mode">
           <button data-mode="endless" type="button" aria-pressed="true">Endless</button><button data-mode="best3" type="button" aria-pressed="false">Best of 3</button><button data-mode="best5" type="button" aria-pressed="false">Best of 5</button>
         </div>
         <p class="mode-caption" id="mode-caption">Play as many rounds as you like.</p>
-        <div class="stage-header"><span id="match-mode">Endless</span><span>ROUND <strong id="round-number">0</strong></span><span id="match-ties">0 ties</span></div>
+        <div class="stage-header"><span id="match-mode">Endless</span><span>ROUNDS <strong id="round-number">0</strong></span><span id="match-ties">0 ties</span></div>
         <div class="arena" id="arena">
-          <div class="competitor"><div class="player-header"><span>YOU</span><strong id="match-score-you">0</strong></div><div class="hand"><img id="player-image" alt="" hidden><span id="player-empty" class="hand-empty" aria-hidden="true">?</span></div><p id="player-label">Waiting for move</p></div>
+          <div class="competitor"><div class="player-header"><span id="player-name">YOU</span><strong id="match-score-you">0</strong></div><div class="hand"><img id="player-image" alt="" hidden><span id="player-empty" class="hand-empty" aria-hidden="true">?</span></div><p id="player-label">Waiting for move</p></div>
           <span class="versus" aria-hidden="true">VS</span>
-          <div class="competitor"><div class="player-header"><span>COMPUTER</span><strong id="match-score-computer">0</strong></div><div class="hand"><img id="computer-image" alt="" hidden><span id="computer-empty" class="hand-empty" aria-hidden="true">?</span></div><p id="computer-label">Waiting for move</p></div>
+          <div class="competitor"><div class="player-header"><span id="computer-name">COMPUTER</span><strong id="match-score-computer">0</strong></div><div class="hand"><img id="computer-image" alt="" hidden><span id="computer-empty" class="hand-empty" aria-hidden="true">?</span></div><p id="computer-label">Waiting for move</p></div>
         </div>
         <div class="round-result" id="round-result" data-result="idle" role="status" aria-live="polite"><h3 id="result-title">Ready when you are.</h3><p id="result-info">Choose rock, paper or scissors below.</p></div>
-        <div class="moves" role="group" aria-label="Choose your move">
+        <div class="moves" id="move-choices" role="group" aria-label="Choose your move">
           <button data-move="rock" type="button" aria-label="Play Rock"><img src="images/rock.png" alt="" width="58" height="58"><strong>Rock</strong><kbd>R / 1</kbd></button>
           <button data-move="paper" type="button" aria-label="Play Paper"><img src="images/paper.png" alt="" width="58" height="58"><strong>Paper</strong><kbd>P / 2</kbd></button>
           <button data-move="scissors" type="button" aria-label="Play Scissors"><img src="images/scissors.png" alt="" width="58" height="58"><strong>Scissors</strong><kbd>S / 3</kbd></button>
         </div>
+        <button id="continue-round" class="secondary-button replay-button" type="button" hidden>Next round →</button>
+        <button id="replay-match" class="secondary-button replay-button" type="button" hidden>Play again ↻</button>
+        <a class="jump-link play-stats-link" href="#stats-title">Your record ↓</a>
       </section>
       <aside class="stats-panel" aria-labelledby="stats-title">
         <div class="panel-top"><div><p class="overline">YOUR RECORD</p><h2 id="stats-title">Lifetime stats</h2></div><button type="button" id="reset-stats" class="text-button">Reset</button></div>
         <div class="score-grid"><div><span>Wins</span><strong id="wins" class="win-color">0</strong></div><div><span>Losses</span><strong id="losses" class="loss-color">0</strong></div><div><span>Ties</span><strong id="ties">0</strong></div></div>
-        <div class="rate"><div><span>Win rate</span><strong id="win-rate">0%</strong></div><progress id="win-meter" max="100" value="0" aria-label="Win rate"></progress><p>Wins divided by all rounds played.</p></div>
+        <div class="rate"><div><span>Round win rate</span><strong id="win-rate">0%</strong></div><progress id="win-meter" max="100" value="0" aria-label="Win rate"></progress><p>Wins divided by all rounds, including ties.</p></div>
         <div class="stat-rows"><div><span>Total rounds</span><strong id="total-rounds">0</strong></div><div><span>Current win streak</span><strong id="streak">0</strong></div><div><span>Best win streak</span><strong id="best-streak">0</strong></div></div>
         <div class="history-heading"><h3>Recent rounds</h3><span>LAST 12</span></div>
         <p id="history-empty" class="empty-history">Your history will appear after your first move.</p>
         <ol class="history-list" id="history-list" aria-label="Recent rounds"></ol>
-        <p class="local-note">Stats and preferences are saved on this browser. Ties don’t break a win streak.</p>
+        <p class="local-note">Your computer record and preferences are saved on this browser. Local two-player games are separate; they don’t count toward this record. Ties don’t break a win streak.</p>
+        <a class="jump-link" href="#game-title">Back to play ↑</a>
       </aside>
     </div>
     <section class="rules" aria-labelledby="rules-title"><div><p class="overline">HOW TO PLAY</p><h2 id="rules-title">Three moves. Simple rules.</h2></div><div class="rule-list"><div><span>Rock</span><span>beats</span><strong>Scissors</strong></div><div><span>Paper</span><span>beats</span><strong>Rock</strong></div><div><span>Scissors</span><span>beats</span><strong>Paper</strong></div></div><p>Same move? It’s a tie. Computer moves are chosen randomly, independently of yours.</p></section>

@@ -1,6 +1,6 @@
 // Cache only named public shell files. Never cache records, unknown paths, or other origins.
 const PREFIX = "rps-app-shell-";
-const CACHE = PREFIX + "8feadc960e60";
+const CACHE = PREFIX + "20261231-mobile-03";
 const PATHS = ["./", "index.html", "privacy.html", "terms.html", "legal.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "install.js", "styles/rock-paper.css", "script/rock-paper.js", "script/engine.mjs", "favicon.svg", "images/rock.png", "images/paper.png", "images/scissors.png"];
 const URLS = PATHS.map(path => new URL(path, self.registration.scope).href);
 const ALLOWED = new Set(URLS);

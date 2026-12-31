@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node --test tests/engine.test.mjs
+      - run: node --test tests/engine.test.mjs tests/long-run.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.66.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/release-browser.mjs
+      - run: node tests/mobile-browser.mjs
