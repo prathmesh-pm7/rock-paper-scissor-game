@@ -1,8 +1,9 @@
-import { MOVES, MODES, initialState, restoreState, round, winner, newMatch, totalRounds, winRate, decisiveWinRate } from './engine.mjs';
+import { MOVES, MODES, initialState, restoreState, round, winner, newMatch, totalRounds, winRate, decisiveWinRate, strategyMove } from './engine.mjs';
 
 const $ = id => document.getElementById(id);
 const STORAGE = 'rps-game-v2';
 const THEME = 'rps-theme-v2';
+const STRATEGY = 'rps-strategy-v1';
 const moves = document.querySelectorAll('[data-move]');
 const modes = document.querySelectorAll('[data-mode]');
 const opponents = document.querySelectorAll('[data-opponent]');
@@ -12,16 +13,18 @@ const labels = { rock: 'Rock', paper: 'Paper', scissors: 'Scissors' };
 function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
 function write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Play works without storage. */ } }
 let state = restoreState(read(STORAGE), read('score'));
+let strategy = restoreState(read(STRATEGY));
 // Pass-and-play lives in memory; unfinished private picks are never persisted.
 let local = initialState('best3');
 let opponent = 'computer';
 let phase = 'p1';
 let firstMove = null;
-function activeState() { return opponent === 'local' ? local : state; }
+function soloState() { return opponent === 'strategy' ? strategy : state; }
+function activeState() { return opponent === 'local' ? local : soloState(); }
 function clearLocalTurn() { phase = 'p1'; firstMove = null; }
 
 let theme = read(THEME);
-if (theme !== 'dark' && theme !== 'light') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+if (theme !== 'dark' && theme !== 'light') theme = 'dark';
 function setTheme(next) {
   theme = next; document.documentElement.dataset.theme = theme;
   $('theme-toggle').setAttribute('aria-pressed', String(theme === 'dark'));
@@ -36,13 +39,13 @@ function updateChoice(side, move) {
   else { image.removeAttribute('src'); image.alt = ''; }
   label.textContent = move ? labels[move] : 'Waiting for move';
 }
-function renderHistory() {
+function renderHistory(record) {
   const list = $('history-list'); list.replaceChildren();
-  $('history-empty').hidden = state.history.length > 0;
-  for (const [i, entry] of state.history.entries()) {
+  $('history-empty').hidden = record.history.length > 0;
+  for (const [i, entry] of record.history.entries()) {
     const li = document.createElement('li');
     const number = document.createElement('span'); number.className = 'history-number';
-    number.textContent = '#' + (totalRounds(state.stats) - i);
+    number.textContent = '#' + (totalRounds(record.stats) - i);
     const match = document.createElement('span'); match.className = 'history-moves';
     match.textContent = labels[entry.player] + ' vs ' + labels[entry.computer];
     const badge = document.createElement('span'); badge.className = 'history-result ' + entry.result;
@@ -53,7 +56,8 @@ function renderHistory() {
 }
 function render() {
   const active = activeState(), isLocal = opponent === 'local';
-  const { stats } = state, { match } = active;
+  const record = soloState();
+  const { stats } = record, { match } = active;
   const ended = winner(active), target = MODES[active.mode];
   const choosing = !ended && (!isLocal || phase === 'p1' || phase === 'p2');
   const handoff = isLocal && !ended && (phase === 'pass' || phase === 'reveal');
@@ -66,10 +70,12 @@ function render() {
   $('continue-round').hidden = !handoff;
   $('continue-round').textContent = phase === 'pass' ? 'Player 2 is ready →' : 'Next round →';
   if (focusedMove && !choosing) (ended ? $('replay-match') : $('continue-round')).focus({preventScroll:true});
-  $('mode-caption').textContent = target ? 'First to ' + target + ' wins. Ties don’t count toward the match.' : 'Play as many rounds as you like.';
+  $('mode-caption').textContent = target ? 'First to ' + target + ' wins. Ties don’t count.' : 'Play as many rounds as you like.';
+  $('strategy-info').hidden = opponent !== 'strategy';
+  $('stats-title').textContent = opponent === 'strategy' ? 'Strategy record' : 'Lifetime stats';
   $('match-mode').textContent = modeNames[active.mode];
   $('player-name').textContent = isLocal ? 'PLAYER 1' : 'YOU';
-  $('computer-name').textContent = isLocal ? 'PLAYER 2' : 'COMPUTER';
+  $('computer-name').textContent = isLocal ? 'PLAYER 2' : opponent === 'strategy' ? 'STRATEGY' : 'COMPUTER';
   $('match-score-you').textContent = match.wins;
   $('match-score-computer').textContent = match.losses;
   $('match-ties').textContent = match.ties + (match.ties === 1 ? ' tie' : ' ties');
@@ -79,7 +85,7 @@ function render() {
   $('win-meter').value = winRate(stats);
   const decisive = decisiveWinRate(stats);
   $('decisive-win-rate').textContent = decisive === null ? '—' : decisive + '%';
-  $('completed-matches').textContent = state.matchStats.wins + ' W / ' + state.matchStats.losses + ' L';
+  $('completed-matches').textContent = record.matchStats.wins + ' W / ' + record.matchStats.losses + ' L';
   $('streak').textContent = stats.streak; $('best-streak').textContent = stats.bestStreak;
   const reveal = !isLocal || phase === 'reveal';
   updateChoice('player', reveal ? match.last?.player : null);
@@ -107,15 +113,18 @@ function render() {
     }
     $('new-match').classList.remove('highlight');
   }
-  renderHistory();
+  renderHistory(record);
 }
-function saveAndRender() { write(STORAGE, state); render(); }
+function saveAndRender() { write(STORAGE, state); write(STRATEGY, strategy); render(); }
 function play(move) {
   if (!MOVES.includes(move) || winner(activeState())) return;
   if (opponent === 'local') {
     if (phase === 'p1') { firstMove = move; phase = 'pass'; render(); return; }
     if (phase !== 'p2' || !firstMove) return;
     local = round(local, firstMove, move); firstMove = null; phase = 'reveal'; render();
+  } else if (opponent === 'strategy') {
+    const next = strategyMove(strategy.history);
+    strategy = round(strategy, move, next); saveAndRender();
   } else { state = round(state, move); saveAndRender(); }
   const arena = $('arena');
   arena.classList.remove('reveal'); void arena.offsetWidth; arena.classList.add('reveal');
@@ -126,10 +135,11 @@ function startMatch(mode = activeState().mode) {
     if (!window.confirm('Start a new match? Current match progress will be cleared. Your computer lifetime stats stay saved.')) return;
   }
   if (opponent === 'local') { local = initialState(mode); clearLocalTurn(); render(); }
+  else if (opponent === 'strategy') { strategy = newMatch(strategy, mode); saveAndRender(); }
   else { state = newMatch(state, mode); saveAndRender(); }
 }
 function switchOpponent(next) {
-  if (next === opponent || !['computer','local'].includes(next)) return;
+  if (next === opponent || !['computer','strategy','local'].includes(next)) return;
   // Discard an incomplete concealed round when leaving local play.
   if (opponent === 'local' && !winner(local)) clearLocalTurn();
   opponent = next;
@@ -154,7 +164,7 @@ $('reset-stats').addEventListener('click', () => {
   if (typeof $('reset-dialog').showModal === 'function') $('reset-dialog').showModal();
   else if (window.confirm('Reset all game statistics and history?')) reset();
 });
-function reset() { state = initialState(state.mode); saveAndRender(); }
+function reset() { if(opponent === 'strategy') strategy = initialState(strategy.mode); else state = initialState(state.mode); saveAndRender(); }
 $('reset-confirm').addEventListener('click', () => { reset(); $('reset-dialog').close(); });
 document.addEventListener('keydown', event => {
   if (event.ctrlKey || event.altKey || event.metaKey || event.repeat || $('reset-dialog').open ||

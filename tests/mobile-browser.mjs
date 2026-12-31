@@ -103,6 +103,18 @@ try{
   assert.equal(await page.locator('#player-image').getAttribute('src'),null);
   await page.getByRole('button',{name:'vs Computer',exact:true}).click();
 
+  await page.getByRole('button',{name:'Strategy',exact:true}).click();
+  await page.getByText('Strategy record',{exact:true}).waitFor();
+  assert.equal(await page.locator('#total-rounds').textContent(),'0');
+  await page.getByRole('button',{name:'Play Rock'}).click();
+  assert.equal(await page.locator('#total-rounds').textContent(),'1');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('rps-game-v2')),saved);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('rps-strategy-v1')).stats.wins+JSON.parse(localStorage.getItem('rps-strategy-v1')).stats.losses+JSON.parse(localStorage.getItem('rps-strategy-v1')).stats.ties),1);
+  await page.reload();
+  await page.getByRole('button',{name:'Strategy',exact:true}).click();
+  assert.equal(await page.locator('#total-rounds').textContent(),'1');
+  await page.getByRole('button',{name:'vs Computer',exact:true}).click();
+  assert.equal(await page.locator('#total-rounds').textContent(),'3');
   if(mobile){
    await page.getByRole('link',{name:'Your record ↓'}).click();
    assert.equal(new URL(page.url()).hash,'#stats-title');

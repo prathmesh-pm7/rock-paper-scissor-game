@@ -86,3 +86,15 @@ export function decisiveWinRate(stats) {
   const total = stats.wins + stats.losses;
   return total ? Math.round(100 * stats.wins / total) : null;
 }
+
+// Strategy observes only already completed moves (at most 12). Random exploration
+// remains possible; the player's current choice is never passed to this function.
+export function strategyMove(history, random = Math.random) {
+  const past = history.slice(0,12).map(normalizeRound).filter(Boolean);
+  if (past.length < 3 || random() < 0.30) return computerMove(random);
+  const counts = MOVES.map(move => past.filter(entry => entry.player === move).length);
+  const top = Math.max(...counts);
+  const candidates = MOVES.filter((_,i) => counts[i] === top);
+  const predicted = candidates[Math.min(candidates.length-1, Math.max(0, Math.floor(random()*candidates.length)))];
+  return MOVES.find(move => winsAgainst[move] === predicted);
+}
