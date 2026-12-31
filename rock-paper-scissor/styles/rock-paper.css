@@ -89,8 +89,8 @@ button,a{touch-action:manipulation}
 }
 
 /* RPS Arena: deliberate, punchy arcade identity, no flashing or timers. */
-:root{--bg:#ece8de;--surface:#faf5e9;--ink:#22272d;--muted:#4c5660;--line:#c9c3b7;--soft:#e7e0d2;--blue:#425d70;--blue-soft:#dbe2e5;--win:#385b48;--win-soft:#e0e6d9;--loss:#8d4c3e;--loss-soft:#f2ded5;--shadow:none}
-:root[data-theme=dark]{--bg:#1c2026;--surface:#262c33;--ink:#f4e9d3;--muted:#c0c4c5;--line:#525d66;--soft:#343d47;--blue:#f4e9d3;--blue-soft:#3b4750;--win:#cad5bd;--win-soft:#36443c;--loss:#e3ad9a;--loss-soft:#48362f;--shadow:none}
+:root{--bg:#f3f0e9;--surface:#fff9ea;--ink:#222b3b;--muted:#4a5d73;--line:#b8c5d7;--soft:#e4e9f5;--blue:#314dc0;--blue-soft:#d9e4fd;--win:#28563e;--win-soft:#dce9db;--loss:#a73b2e;--loss-soft:#f4ded4;--shadow:none}
+:root[data-theme=dark]{--bg:#151c2c;--surface:#202b42;--ink:#fff4df;--muted:#c4d1e4;--line:#526586;--soft:#32415d;--blue:#b5c8ff;--blue-soft:#263969;--win:#b9e0c2;--win-soft:#294a3d;--loss:#ffc0ac;--loss-soft:#552e32;--shadow:none}
 body{font-family:var(--sans)}.topbar{border-bottom:1px solid var(--line)}.topbar-inner{max-width:1220px}.brand-mark{border-radius:6px;background:var(--blue);color:var(--surface);font-weight:900}.intro h1{font-weight:950;letter-spacing:-.035em}.intro .subtitle{font-size:14px}.intro .overline{color:var(--blue)}
 .layout{max-width:1220px}.workspace{grid-template-columns:minmax(0,2.1fr) minmax(273px,.8fr);gap:14px}.play-panel,.stats-panel{border-radius:15px;border:1px solid var(--line);box-shadow:none}.play-panel .panel-top h2{font-weight:850;letter-spacing:-.025em}.panel-top .overline{color:var(--muted)}
 .opponents{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.opponents button,.modes button{border-radius:7px;font-weight:750}.opponents button[aria-pressed=true]{color:var(--surface);background:var(--blue);border-color:var(--blue)}
@@ -112,10 +112,34 @@ body{font-family:var(--sans)}.topbar{border-bottom:1px solid var(--line)}.topbar
 :root[data-theme=dark] .history-result.tie{background:#35434d;color:#e3edf1}
 @media(max-width:540px){.hand img{height:52px;width:52px}}
 
-/* Restrained retro-sports palette: cream lettering, steel and terracotta. */
-:root[data-theme=dark] .competitor:first-child{border-top-color:#9bb0bd}
-:root[data-theme=dark] .competitor:last-child{border-top-color:#ba7259}
-:root[data-theme=dark] .brand-mark,:root[data-theme=dark] .opponents button[aria-pressed=true],:root[data-theme=dark] .versus,:root[data-theme=dark] .replay-button{color:#1c2026;background:#f4e9d3}
-:root[data-theme=dark] .moves button:hover:not(:disabled){background:#414c55;border-color:#c1c9cc}
-:root[data-theme=dark] .rate strong{color:#f4e9d3}
-:root[data-theme=dark] .intro .overline{color:#aebcc5}
+/* Retro sports arcade: confident solid colors without neon or glow. */
+:root[data-theme=dark] .competitor:first-child{border-top-color:#7798e5}
+:root[data-theme=dark] .competitor:last-child{border-top-color:#e0523d}
+:root[data-theme=dark] .brand-mark,:root[data-theme=dark] .opponents button[aria-pressed=true],:root[data-theme=dark] .versus,:root[data-theme=dark] .replay-button{color:#fff4df;background:#355dcb}
+:root[data-theme=dark] .moves button:hover:not(:disabled){background:#415782;border-color:#fff4df}
+:root[data-theme=dark] .rate strong{color:#fff4df}
+:root[data-theme=dark] .intro .overline{color:#b5c8ff}
+
+/* Solid, immediately recognizable game pieces; accessible text on each color. */
+.arena{border-width:2px}
+.competitor:first-child{background:#e0e8fb;border-color:#355dcb;border-top:4px solid #355dcb}
+.competitor:last-child{background:#f7e0d3;border-color:#ac4938;border-top:4px solid #e0523d}
+:root[data-theme=dark] .competitor:first-child{background:#293e76;border-color:#7798e5;border-top-color:#7798e5}
+:root[data-theme=dark] .competitor:last-child{background:#63352f;border-color:#ce7663;border-top-color:#e0523d}
+:root[data-theme=dark] .competitor .player-header,:root[data-theme=dark] .competitor p{color:#fff4df}
+:root[data-theme=dark] .hand-empty{background:#182238;color:#d8e3ff;border-color:#7798e5}
+:root[data-theme=dark] .competitor:last-child .hand-empty{background:#3b2525;color:#fff4df;border-color:#ce7663}
+.moves button[data-move=rock],:root[data-theme=dark] .moves button[data-move=rock]{background:#355dcb;color:#fff4df;border-color:#7995df;border-bottom-color:#223a89}
+.moves button[data-move=paper],:root[data-theme=dark] .moves button[data-move=paper]{background:#ad4035;color:#fff4df;border-color:#e0523d;border-bottom-color:#773226}
+.moves button[data-move=scissors],:root[data-theme=dark] .moves button[data-move=scissors]{background:#f2b842;color:#182238;border-color:#c49330;border-bottom-color:#a6761f}
+.moves button:hover:not(:disabled),:root[data-theme=dark] .moves button:hover:not(:disabled){filter:brightness(1.08);border-color:#fff4df}
+.moves kbd{background:#182238;color:#fff4df;border-color:#667b9f}
+.moves button[data-move=scissors] kbd{background:#fff4df;color:#182238;border-color:#b78932}
+:root[data-theme=dark] .modes button[aria-pressed=true]{background:#355dcb;color:#fff4df;border-color:#7798e5}
+:root[data-theme=dark] .brand-mark,:root[data-theme=dark] .versus{background:#f2b842;color:#182238}
+:root[data-theme=dark] .round-result[data-result=win]{background:#294a3d;color:#d0e9d0;border-color:#96c8a5}
+:root[data-theme=dark] .round-result[data-result=loss]{background:#552e32;color:#ffc0ac;border-color:#e0523d}
+:root[data-theme=dark] .round-result[data-result=tie]{background:#293e76;color:#dbe6ff;border-color:#7798e5}
+@media(prefers-reduced-motion:reduce){.moves button:hover:not(:disabled){transform:none}}
+/* The existing yellow hand art needs a dark backing on a gold tile. */
+.moves button[data-move=scissors] img{background:#182238;border-radius:50%;padding:5px}
