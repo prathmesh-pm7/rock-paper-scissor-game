@@ -1,4 +1,4 @@
-import { MOVES, MODES, initialState, restoreState, round, winner, newMatch, totalRounds, winRate } from './engine.mjs';
+import { MOVES, MODES, initialState, restoreState, round, winner, newMatch, totalRounds, winRate, decisiveWinRate } from './engine.mjs';
 
 const $ = id => document.getElementById(id);
 const STORAGE = 'rps-game-v2';
@@ -77,6 +77,9 @@ function render() {
   $('wins').textContent = stats.wins; $('losses').textContent = stats.losses; $('ties').textContent = stats.ties;
   $('total-rounds').textContent = totalRounds(stats); $('win-rate').textContent = winRate(stats) + '%';
   $('win-meter').value = winRate(stats);
+  const decisive = decisiveWinRate(stats);
+  $('decisive-win-rate').textContent = decisive === null ? '—' : decisive + '%';
+  $('completed-matches').textContent = state.matchStats.wins + ' W / ' + state.matchStats.losses + ' L';
   $('streak').textContent = stats.streak; $('best-streak').textContent = stats.bestStreak;
   const reveal = !isLocal || phase === 'reveal';
   updateChoice('player', reveal ? match.last?.player : null);

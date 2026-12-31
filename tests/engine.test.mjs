@@ -17,3 +17,12 @@ test('invalid moves rejected',()=>assert.throws(()=>outcome('lizard','rock')));
 test('malicious storage cannot coerce a mode object',()=>{const state=restoreState({version:2,mode:{toString:null}});assert.equal(state.mode,'endless')});
 test('saved rounds keep only allowlisted fields',()=>{const entry={player:'rock',computer:'scissors',result:'win',extra:'<img src=x onerror=alert(1)>'};const s=restoreState({version:2,match:{last:entry},history:[{player:'<script>',computer:'rock',result:'win'},entry]});const expected={player:'rock',computer:'scissors',result:'win'};assert.deepEqual(s.match.last,expected);assert.deepEqual(s.history,[expected])});
 test('huge or malicious saved counts cannot overflow the total',()=>{const max=Number.MAX_SAFE_INTEGER;let s=restoreState({version:2,stats:{wins:max,losses:max,ties:max,streak:max,bestStreak:max},match:{wins:max,losses:max,ties:max}});s=round(s,'rock','scissors');assert.ok(Number.isSafeInteger(totalRounds(s.stats)));assert.ok(Number.isSafeInteger(totalRounds(s.match)));assert.ok(Number.isSafeInteger(s.stats.streak));assert.equal(restoreState(null,{wins:'<img src=x onerror=alert(1)>'}).stats.wins,0)});
+
+test('older v2 records migrate match totals without guessing historic counts',()=>{
+  let value=round(initialState('best3'),'rock','scissors');delete value.matchStats;
+  const migrated=restoreState(value); assert.equal(migrated.stats.wins,1);
+  assert.deepEqual(migrated.matchStats,{wins:0,losses:0});
+  const finished=round(migrated,'rock','scissors');assert.deepEqual(finished.matchStats,{wins:1,losses:0});
+  assert.equal(round(finished,'rock','scissors'),finished);
+  assert.deepEqual(newMatch(finished,'best5').matchStats,{wins:1,losses:0});
+});
