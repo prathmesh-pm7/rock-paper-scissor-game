@@ -76,3 +76,14 @@ button,a{touch-action:manipulation}
  .hand{height:56px}
  .round-result{margin-block:6px}
 }
+
+/* Desktop players should reach all moves without scrolling on shorter displays. */
+@media(min-width:901px) and (max-height:1000px){
+  .layout{padding-top:18px}.intro{margin-bottom:16px}
+  .intro h1{font-size:2.65rem;margin-top:4px}.intro .subtitle{margin-top:5px}
+  .play-panel{padding:18px}.play-panel .modes{margin-top:9px}
+  .play-panel .stage-header{padding-top:10px}
+  .arena .hand{height:110px}
+  .round-result{padding:10px 12px;min-height:64px}
+  .moves button{padding:10px 6px 8px}.moves img{width:48px;height:48px}
+}

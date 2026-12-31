@@ -62,6 +62,7 @@ try{
  await page.getByRole('link',{name:'Terms & conditions',exact:true}).click();
  await page.getByRole('heading',{name:'Terms & conditions',exact:true}).waitFor();
  await page.getByRole('link',{name:'Return to RPS',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('#total-rounds')?.textContent==='2');
  assert.equal(await page.locator('#total-rounds').textContent(),'2');
  offlineNetwork=false;
  await context.setOffline(false);
