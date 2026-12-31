@@ -16,12 +16,15 @@ for (const icon of manifest.icons) {
  const size=Number(icon.sizes.split('x')[0]); const png=await readFile(resolve(root,icon.src));
  assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);
 }
+let offlineNetwork=false, revisedPolicy=false;
 const server=createServer(async(req,res)=>{
+ if(offlineNetwork){res.destroy();return;}
  const path=new URL(req.url,'http://localhost').pathname;
  const file=resolve(root,path==='/'?'index.html':path.slice(1));
  if(!file.startsWith(root+'/')) {res.writeHead(404).end();return;}
  try {
-  const data=await readFile(file);
+  let data=await readFile(file);
+  if(revisedPolicy && path==='/privacy.html') data=Buffer.from(data.toString().replace('</main>','<p>Updated policy version test</p></main>'));
   const headers=path==='/sw.js'?swHeaders:appHeaders;
   for(const [key,value] of Object.entries(headers))res.setHeader(key,value);
   res.setHeader('Content-Type',mime[extname(file)]??'application/octet-stream');res.end(data);
@@ -49,6 +52,7 @@ try{
  const blocked=await page.evaluate(async()=>{try{await fetch('/index.html');return false;}catch{return true;}});
  assert.equal(blocked,true);
  await page.locator('[data-move=rock]').click();assert.equal(await page.locator('#total-rounds').textContent(),'1');
+ offlineNetwork=true;
  await context.setOffline(true);
  await page.reload();
  await page.locator('[data-move=paper]').click();assert.equal(await page.locator('#total-rounds').textContent(),'2');
@@ -59,6 +63,15 @@ try{
  await page.getByRole('heading',{name:'Terms & conditions',exact:true}).waitFor();
  await page.getByRole('link',{name:'Return to RPS',exact:true}).click();
  assert.equal(await page.locator('#total-rounds').textContent(),'2');
+ offlineNetwork=false;
+ await context.setOffline(false);
+ revisedPolicy=true;
+ await page.getByRole('link',{name:'Privacy policy',exact:true}).click();
+ await page.getByText('Updated policy version test',{exact:true}).waitFor();
+ offlineNetwork=true;
+ await context.setOffline(true);
+ await page.reload();
+ await page.getByText('Updated policy version test',{exact:true}).waitFor();
  assert.deepEqual(errors,[]);
  console.log('Manifest/icon, same-origin shell cache, offline interaction, policy navigation and CSP tests passed.');
 }finally{if(browser)await browser.close();server.close();}
