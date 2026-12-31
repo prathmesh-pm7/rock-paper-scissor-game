@@ -46,3 +46,13 @@ test('strategy prediction cannot change or read an unsubmitted current move',()=
  assert.equal(totalRounds(classic.stats),0);
  assert.equal(prior.length,8);
 });
+
+test('corrupt oversized local history is bounded to its first 256 entries',()=>{
+ const valid={player:'rock',computer:'scissors',result:'win'};
+ const history=Array(50000).fill(null);
+ history[1]=valid;
+ history[300]={player:'paper',computer:'rock',result:'win'};
+ Object.defineProperty(history,256,{get(){throw new Error('History inspection passed bound');}});
+ const state=restoreState({version:2,mode:'endless',history});
+ assert.deepEqual(state.history,[valid]);
+});

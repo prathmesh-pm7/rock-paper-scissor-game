@@ -2,6 +2,7 @@ export const MOVES = Object.freeze(['rock', 'paper', 'scissors']);
 export const MODES = Object.freeze({ endless: null, best3: 2, best5: 3 });
 const winsAgainst = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
 const MAX_COUNTER = Math.floor(Number.MAX_SAFE_INTEGER / 4);
+const MAX_HISTORY_INSPECTED = 256;
 const count = value => Number.isSafeInteger(value) && value >= 0 ? Math.min(value, MAX_COUNTER) : 0;
 const increment = value => Math.min(value + 1, MAX_COUNTER);
 const totals = value => ({ wins: count(value?.wins), losses: count(value?.losses), ties: count(value?.ties) });
@@ -35,7 +36,8 @@ export function restoreState(data, legacy) {
   state.matchStats = { wins: count(data.matchStats?.wins), losses: count(data.matchStats?.losses) };
   state.match = { ...totals(data.match), last: normalizeRound(data.match?.last) };
   if (Array.isArray(data.history)) {
-    for (const entry of data.history) {
+    // Stored history is local and untrusted; inspect a fixed prefix even if corrupt.
+    for (const entry of data.history.slice(0, MAX_HISTORY_INSPECTED)) {
       const normalized = normalizeRound(entry);
       if (normalized) state.history.push(normalized);
       if (state.history.length === 12) break;
