@@ -22,19 +22,19 @@
   </header>
   <main class="layout">
     <section class="intro">
-      <div><p class="overline">ROCK PAPER SCISSORS</p><h1>RPS</h1><p class="subtitle">Play the computer or pass one device between two players.</p></div>
+      <div><p class="overline">ROCK PAPER SCISSORS</p><h1>THE ARENA</h1><p class="subtitle">Play the computer or pass one device between two players.</p></div>
       <div class="shortcuts"><span>KEYBOARD</span><div><kbd>R</kbd> Rock <kbd>P</kbd> Paper <kbd>S</kbd> Scissors</div></div>
     </section>
     <div class="workspace">
       <section class="play-panel" aria-labelledby="game-title">
-        <div class="panel-top"><div><p class="overline">GAME MODE</p><h2 id="game-title">Choose your match</h2></div><button id="new-match" class="secondary-button" type="button" title="Start a new match (N)">↻ New match</button></div>
+        <div class="panel-top"><div><p class="overline">GAME MODE</p><h2 id="game-title">Game setup</h2></div><button id="new-match" class="secondary-button" type="button" title="Start a new match (N)">↻ New match</button></div>
         <div class="opponents" role="group" aria-label="Opponent">
-          <button data-opponent="computer" type="button" aria-pressed="true">vs Computer</button><button data-opponent="local" type="button" aria-pressed="false">Two players</button>
+          <button data-opponent="computer" type="button" aria-pressed="true">vs Computer</button><button data-opponent="strategy" type="button" aria-pressed="false">Strategy</button><button data-opponent="local" type="button" aria-pressed="false">Two players</button>
         </div>
         <div class="modes" role="group" aria-label="Match mode">
           <button data-mode="endless" type="button" aria-pressed="true">Endless</button><button data-mode="best3" type="button" aria-pressed="false">Best of 3</button><button data-mode="best5" type="button" aria-pressed="false">Best of 5</button>
         </div>
-        <p class="mode-caption" id="mode-caption">Play as many rounds as you like.</p>
+        <p id="strategy-info" class="strategy-info" hidden>Strategy adapts to your last 12 moves; it cannot see your current choice. Separate score record.</p><p class="mode-caption" id="mode-caption">Play as many rounds as you like.</p>
         <div class="stage-header"><span id="match-mode">Endless</span><span>ROUNDS <strong id="round-number">0</strong></span><span id="match-ties">0 ties</span></div>
         <div class="arena" id="arena">
           <div class="competitor"><div class="player-header"><span id="player-name">YOU</span><strong id="match-score-you">0</strong></div><div class="hand"><img id="player-image" alt="" hidden><span id="player-empty" class="hand-empty" aria-hidden="true">?</span></div><p id="player-label">Waiting for move</p></div>
@@ -59,14 +59,14 @@
         <div class="history-heading"><h3>Recent rounds</h3><span>LAST 12</span></div>
         <p id="history-empty" class="empty-history">Your history will appear after your first move.</p>
         <ol class="history-list" id="history-list" aria-label="Recent rounds"></ol>
-        <p class="local-note">Computer scores stay on this browser. Two-player games are separate. Ties keep win streaks intact. Match totals start from this update; older round totals are retained.</p>
+        <p class="local-note">Classic and Strategy records stay separate on this browser. Two-player games are not saved. Ties keep win streaks intact.</p>
         <a class="jump-link" href="#game-title">Back to play ↑</a>
       </aside>
     </div>
-    <section class="rules" aria-labelledby="rules-title"><div><p class="overline">HOW TO PLAY</p><h2 id="rules-title">Three moves. Simple rules.</h2></div><div class="rule-list"><div><span>Rock</span><span>beats</span><strong>Scissors</strong></div><div><span>Paper</span><span>beats</span><strong>Rock</strong></div><div><span>Scissors</span><span>beats</span><strong>Paper</strong></div></div><p>Same move? It’s a tie. Computer moves are chosen randomly, independently of yours.</p></section>
+    <section class="rules" aria-labelledby="rules-title"><div><p class="overline">HOW TO PLAY</p><h2 id="rules-title">Three moves. Simple rules.</h2></div><div class="rule-list"><div><span>Rock</span><span>beats</span><strong>Scissors</strong></div><div><span>Paper</span><span>beats</span><strong>Rock</strong></div><div><span>Scissors</span><span>beats</span><strong>Paper</strong></div></div><p>Same move? It’s a tie. Classic computer play is random. Strategy sometimes counters patterns in your past moves, never your current choice.</p></section>
   </main>
   <footer><span>Built by <a href="https://prathmesh-pm7.vercel.app/" target="_blank" rel="noopener noreferrer">Prathmesh Masurkar</a></span><span>HTML · CSS · JavaScript</span> <span class="legal-links"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms &amp; conditions</a></span> <span id="offline-status" role="status" aria-live="polite"></span></footer>
-  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset your record?</h2><p>This clears the scores, streaks and recent rounds saved on this browser.</p><form method="dialog" class="dialog-actions"><button class="secondary-button" value="cancel" autofocus>Cancel</button><button id="reset-confirm" class="danger-button" type="button">Reset stats</button></form></dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset your record?</h2><p>This clears the selected computer opponent’s scores, streaks and recent rounds saved on this browser.</p><form method="dialog" class="dialog-actions"><button class="secondary-button" value="cancel" autofocus>Cancel</button><button id="reset-confirm" class="danger-button" type="button">Reset stats</button></form></dialog>
   <script src="install.js" defer></script>
 </body>
 </html>

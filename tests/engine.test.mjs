@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MOVES, outcome, computerMove, initialState, round, winner, newMatch, restoreState, winRate, totalRounds } from '../rock-paper-scissor/script/engine.mjs';
+import { MOVES, outcome, computerMove, initialState, round, winner, newMatch, restoreState, winRate, totalRounds, strategyMove } from '../rock-paper-scissor/script/engine.mjs';
 const expected = { rock: {rock:'tie',paper:'loss',scissors:'win'}, paper:{rock:'win',paper:'tie',scissors:'loss'}, scissors:{rock:'loss',paper:'win',scissors:'tie'} };
 for(const player of MOVES) for(const computer of MOVES) test(player+' vs '+computer,()=>assert.equal(outcome(player,computer),expected[player][computer]));
 test('computer move boundaries',()=>{assert.equal(computerMove(()=>0),'rock');assert.equal(computerMove(()=>1/3),'paper');assert.equal(computerMove(()=>2/3),'scissors');assert.equal(computerMove(()=>.999),'scissors')});
@@ -25,4 +25,13 @@ test('older v2 records migrate match totals without guessing historic counts',()
   const finished=round(migrated,'rock','scissors');assert.deepEqual(finished.matchStats,{wins:1,losses:0});
   assert.equal(round(finished,'rock','scissors'),finished);
   assert.deepEqual(newMatch(finished,'best5').matchStats,{wins:1,losses:0});
+});
+
+test('strategy only counters prior moves; cold start and exploration remain random',()=>{
+ const history=Array.from({length:4},()=>({player:'rock',computer:'paper',result:'loss'}));
+ assert.equal(strategyMove([],()=>0),'rock');
+ assert.equal(strategyMove(history,()=>.99),'paper');
+ assert.equal(strategyMove(history,()=>0),'rock');
+ const tie=[...history.slice(0,2),...Array(2).fill({player:'paper',computer:'rock',result:'win'})];
+ assert.equal(strategyMove(tie,()=>.99),'scissors');
 });
