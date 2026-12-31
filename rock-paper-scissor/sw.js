@@ -13,5 +13,20 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !ALLOWED.has(request.url)) return;
-  event.respondWith(caches.open(CACHE).then(cache => cache.match(request)).then(saved => saved || fetch(request)));
+  event.respondWith((async () => {
+    // Prefer the current deployment when online. Existing installed apps
+    // receive normal web updates even if the worker itself has not changed.
+    try {
+      const response = await fetch(request);
+      if (response.ok && !response.redirected && response.type === 'basic') {
+        // Quota or storage denial must not prevent using the live version.
+        try { await (await caches.open(CACHE)).put(request, response.clone()); } catch {}
+      }
+      return response;
+    } catch (error) {
+      const saved = await (await caches.open(CACHE)).match(request);
+      if (saved) return saved;
+      throw error;
+    }
+  })());
 });
