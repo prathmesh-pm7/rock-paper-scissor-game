@@ -15,3 +15,64 @@ dialog{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 
 /* Public legal links and install status */
 .legal-links{display:inline-block;white-space:normal}.legal-links a{font-size:inherit;text-decoration:underline;text-underline-offset:.16em}#offline-status:empty{display:none}#offline-status{font-size:11px}
+
+/* Phone-sized match controls: the first action is reachable without scrolling. */
+button,a{touch-action:manipulation}
+.replay-button{width:100%;min-height:48px;background:var(--blue-soft);color:var(--blue);border-color:var(--blue);font-size:16px}
+.jump-link{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:650;font-size:13px}
+.play-stats-link{display:none}
+.text-button,.theme-toggle,.secondary-button{min-height:44px}
+#game-title,#stats-title{scroll-margin-top:12px}
+@media(max-width:540px){
+ .topbar-inner{padding:6px 12px}
+ .theme-toggle{padding:6px 9px}
+ .layout{padding:10px 10px 22px}
+ .intro{margin-bottom:10px;display:block}
+ .intro .overline,.play-panel .panel-top .overline{display:none}
+ .intro h1{font-size:24px;line-height:1.1;margin:0}
+ .subtitle{margin-top:4px;font-size:13px}
+ .play-panel,.stats-panel{padding:12px}
+ .play-panel .panel-top h2{font-size:18px;margin:0}
+ .secondary-button{font-size:12px;padding:7px 9px}
+ .modes{margin-top:8px;padding:3px;gap:3px}
+ .modes button{min-height:44px;padding:5px 2px}
+ .mode-caption{margin-top:5px;font-size:11px}
+ .stage-header{padding:10px 0 6px}
+ .competitor{padding:7px 8px}
+ .player-header{padding-bottom:6px}
+ .hand{height:64px;margin-top:3px}
+ .hand-empty{width:43px;height:43px;font-size:22px}
+ .hand img{max-width:64px}
+ .competitor p{font-size:11px}
+ .round-result{min-height:54px;margin:8px 0;padding:6px 8px}
+ .round-result h3{font-size:16px}
+ .round-result p{margin-top:1px;line-height:1.3}
+ .moves button{min-height:65px;padding:6px 3px;gap:2px}
+ .moves img{width:34px;height:34px}
+ .moves kbd{display:none}
+ .moves strong{font-size:13px}
+ .play-stats-link{display:inline-flex;margin-top:1px}
+ .replay-button{min-height:65px}
+}
+@media(hover:none){.moves button:hover:not(:disabled){transform:none}.moves button:active:not(:disabled){transform:scale(.97)}}
+
+.opponents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px}
+.opponents button{border:1px solid var(--line);border-radius:5px;min-height:44px;font-weight:650;font-size:13px;padding:6px}
+.opponents button[aria-pressed=true]{color:var(--blue);background:var(--blue-soft);border-color:var(--blue)}
+.opponents button:hover:not([aria-pressed=true]){background:var(--soft)}
+@media(max-width:540px){
+ .intro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;margin:0}
+ .opponents{margin-top:6px;gap:4px}
+ .opponents button{font-size:12px}
+ .modes{margin-top:5px}
+ .round-result{min-height:57px}
+}
+@media(max-width:540px) and (max-height:650px){
+ .topbar-inner{padding-block:4px}
+ .layout{padding-top:5px}
+ .play-panel{padding:10px}
+ .stage-header{padding:6px 0 4px}
+ .competitor{padding-block:5px}
+ .hand{height:56px}
+ .round-result{margin-block:6px}
+}

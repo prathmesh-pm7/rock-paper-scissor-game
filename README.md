@@ -50,3 +50,7 @@ RPS is a browser-only game; saved scores are local, personal and not a trusted l
 Open online once, wait for “Ready offline”, and use your browser’s Install app or Add to Home Screen option. The offline cache contains only public app files. The site keeps its existing local-storage data in the same browser profile.
 
 This is a web release, not an Android store release. Before any store submission, validate the packaged Android build on devices, app-specific Data safety declarations, current target SDK/signing and developer account requirements, store content/ratings and the current privacy/terms language. Confirm minimum functionality under [Google Play’s policies](https://support.google.com/googleplay/android-developer/answer/18977446). Review privacy disclosures against actual hosting settings; no Play Store approval is implied.
+
+### Quick mobile play
+
+Pick a game mode and play the computer, or choose **Two players** for private pass-and-play on the same device. Choose each move separately, pass the phone, reveal both moves, then use Next round or Play again. Local two-player matches never affect the saved computer record. Offline play remains available after the public game shell is cached.
