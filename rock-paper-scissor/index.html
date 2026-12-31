@@ -10,6 +10,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles/rock-paper.css">
   <script type="module" src="script/rock-paper.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
 </head>
 <body>
   <header class="topbar">
@@ -56,7 +58,8 @@
     </div>
     <section class="rules" aria-labelledby="rules-title"><div><p class="overline">HOW TO PLAY</p><h2 id="rules-title">Three moves. Simple rules.</h2></div><div class="rule-list"><div><span>Rock</span><span>beats</span><strong>Scissors</strong></div><div><span>Paper</span><span>beats</span><strong>Rock</strong></div><div><span>Scissors</span><span>beats</span><strong>Paper</strong></div></div><p>Same move? It’s a tie. Computer moves are chosen randomly, independently of yours.</p></section>
   </main>
-  <footer><span>Built by <a href="https://prathmesh-pm7.vercel.app/" target="_blank" rel="noopener noreferrer">Prathmesh Masurkar ↗</a></span><span>HTML · CSS · JavaScript</span></footer>
+  <footer><span>Built by <a href="https://prathmesh-pm7.vercel.app/" target="_blank" rel="noopener noreferrer">Prathmesh Masurkar ↗</a></span><span>HTML · CSS · JavaScript</span> <span class="legal-links"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms &amp; conditions</a></span> <span id="offline-status" role="status" aria-live="polite"></span></footer>
   <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Reset your record?</h2><p>This clears the scores, streaks and recent rounds saved on this browser.</p><form method="dialog" class="dialog-actions"><button class="secondary-button" value="cancel" autofocus>Cancel</button><button id="reset-confirm" class="danger-button" type="button">Reset stats</button></form></dialog>
+  <script src="install.js" defer></script>
 </body>
 </html>
