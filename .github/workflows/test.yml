@@ -12,11 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: node --test tests/engine.test.mjs tests/long-run.test.mjs
-      - run: npm install --no-save --no-package-lock playwright@1.66.1
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/release-browser.mjs
-      - run: node tests/mobile-browser.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test tests/public-output.test.mjs
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: PUBLIC_BUILD=1 node tests/release-browser.mjs
+      - run: PUBLIC_BUILD=1 node tests/mobile-browser.mjs
